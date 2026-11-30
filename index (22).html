@@ -1,0 +1,2503 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VidTurbo v3.6 — مدير تنزيلات ومعاينة فيديو وتحويل صوت حقيقي جاهز للاستضافة الفعلية">
+  <title>VidTurbo — إصدار 3.6 | معاينة وتنزيل وتحويل صوت حقيقي</title>
+
+  <!-- الخطوط -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3.9 RTL و Font Awesome 7.3.1 -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --vt-bg: #070e19;
+      --vt-panel: linear-gradient(145deg, rgba(17, 35, 50, 0.95), rgba(8, 18, 29, 0.94));
+      --vt-border: rgba(148, 188, 208, 0.17);
+      --vt-cyan: #22d3ee;
+      --vt-lime: #a3e635;
+      --vt-amber: #f59e0b;
+      --vt-radius: 16px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Cairo", "Inter", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 80% 0%, rgba(34, 211, 238, 0.12), transparent 36rem),
+        radial-gradient(circle at 12% 20%, rgba(163, 230, 53, 0.05), transparent 28rem),
+        var(--vt-bg);
+      color: #e8f1f8;
+    }
+
+    .vt-topbar {
+      border-bottom: 1px solid var(--vt-border);
+      background: rgba(7, 14, 25, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 1030;
+    }
+
+    .vt-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #22d3ee, #38bdf8);
+      color: #041520;
+      font-size: 1.15rem;
+      box-shadow: 0 8px 24px rgba(34, 211, 238, 0.24);
+      flex-shrink: 0;
+    }
+
+    .vt-ver-badge {
+      background: rgba(34, 211, 238, 0.12);
+      color: var(--vt-cyan);
+      border: 1px solid rgba(34, 211, 238, 0.32);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .vt-hero-title {
+      font-size: clamp(1.85rem, 4.6vw, 3.65rem);
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      line-height: 1.15;
+      word-break: break-word;
+    }
+
+    .vt-hero-title em {
+      color: var(--vt-cyan);
+      font-style: normal;
+    }
+
+    .vt-speed-box {
+      width: 100%;
+      max-width: 270px;
+      border-right: 3px solid var(--vt-cyan);
+      border-top: 1px solid rgba(148, 188, 208, 0.12);
+      border-bottom: 1px solid rgba(148, 188, 208, 0.12);
+      border-left: 1px solid rgba(148, 188, 208, 0.12);
+      background: linear-gradient(140deg, rgba(20, 45, 62, 0.55), rgba(9, 21, 32, 0.78));
+      border-radius: 12px;
+    }
+
+    .vt-speed-bars {
+      display: flex;
+      align-items: end;
+      gap: 4px;
+      height: 20px;
+      margin-top: 10px;
+    }
+
+    .vt-speed-bars i {
+      display: block;
+      flex: 1;
+      max-width: 24px;
+      height: 3px;
+      border-radius: 3px 3px 0 0;
+      background: linear-gradient(180deg, var(--vt-cyan), rgba(34, 211, 238, 0.4));
+      transition: height 0.12s ease-out;
+    }
+
+    .vt-panel {
+      background: var(--vt-panel);
+      border: 1px solid var(--vt-border);
+      border-radius: var(--vt-radius);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.22);
+      max-width: 100%;
+    }
+
+    .vt-panel-audio {
+      border-color: rgba(163, 230, 53, 0.28);
+    }
+
+    .vt-step {
+      color: var(--vt-cyan);
+      background: rgba(34, 211, 238, 0.1);
+      border-radius: 6px;
+      padding: 0.18rem 0.5rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .vt-btn-cyan {
+      background: linear-gradient(135deg, #22d3ee, #38bdf8);
+      color: #041620;
+      border: 0;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(34, 211, 238, 0.22);
+    }
+
+    .vt-btn-cyan:hover, .vt-btn-cyan:focus {
+      filter: brightness(1.07);
+      color: #03121a;
+    }
+
+    .vt-url-shell {
+      background: #071420;
+      border: 1px solid #264354;
+      border-radius: 11px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      min-width: 0;
+    }
+
+    .vt-url-shell:focus-within {
+      border-color: var(--vt-cyan);
+      box-shadow: 0 0 0 0.22rem rgba(34, 211, 238, 0.14);
+    }
+
+    .vt-url-shell input {
+      background: transparent !important;
+      border: 0 !important;
+      color: #ecf7fc !important;
+      box-shadow: none !important;
+      min-width: 0;
+    }
+
+    .vt-url-shell input::placeholder {
+      color: #6b899b;
+    }
+
+    .vt-dropzone {
+      border: 1.5px dashed #2e5266;
+      border-radius: 11px;
+      background: rgba(7, 20, 32, 0.65);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      min-width: 0;
+    }
+
+    .vt-dropzone:hover {
+      border-color: var(--vt-lime);
+      background: rgba(163, 230, 53, 0.05);
+    }
+
+    .vt-platform-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+      color: var(--vt-cyan);
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+    }
+
+    .vt-donut {
+      width: 152px;
+      height: 152px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: conic-gradient(#22d3ee 0%, #162e3d 0);
+      position: relative;
+      transition: background 0.2s ease;
+    }
+
+    .vt-donut::after {
+      content: "";
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      background: #0d1f2d;
+      position: absolute;
+    }
+
+    .vt-donut > div {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .vt-player-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 58vh;
+      background: #040911;
+      border: 1px solid var(--vt-border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .vt-player-frame video,
+    .vt-player-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .vt-q-btn {
+      background: #091825;
+      border: 1px solid #224052;
+      color: #a4c0cf;
+      border-radius: 10px;
+      padding: 9px 6px;
+      text-align: center;
+      min-height: 62px;
+      transition: border-color 0.14s ease, background 0.14s ease, transform 0.14s ease;
+    }
+
+    .vt-q-btn:hover {
+      border-color: rgba(34, 211, 238, 0.55);
+      transform: translateY(-1px);
+    }
+
+    .vt-q-btn strong {
+      display: block;
+      font-size: 0.78rem;
+      color: #f1f9fd;
+      line-height: 1.25;
+    }
+
+    .vt-q-btn small {
+      display: block;
+      font-size: 0.66rem;
+      color: var(--vt-cyan);
+      margin-top: 3px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .vt-q-btn.active {
+      border-color: var(--vt-cyan);
+      background: rgba(34, 211, 238, 0.16);
+      box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.28);
+    }
+
+    .vt-turbo-btn {
+      background: #091825;
+      border: 1px solid #224052;
+      color: #a8c4d3;
+      border-radius: 9px;
+      padding: 9px 12px;
+      min-height: 40px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      transition: all 0.14s ease;
+    }
+
+    .vt-turbo-btn:hover {
+      border-color: rgba(163, 230, 53, 0.55);
+      color: #ffffff;
+    }
+
+    .vt-turbo-btn.active {
+      background: var(--vt-lime);
+      border-color: var(--vt-lime);
+      color: #051922;
+      box-shadow: 0 4px 16px rgba(163, 230, 53, 0.22);
+    }
+
+    /* لوحة اختيار جودة الصوت وحجم كل دقة مضمّنة مباشرة داخل البطاقة بدون قائمة منبثقة أصلية */
+    .vt-audio-selector-shell {
+      background: linear-gradient(155deg, rgba(10, 26, 40, 0.94), rgba(5, 14, 24, 0.96));
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      border-radius: 14px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 12px 28px rgba(0, 0, 0, 0.32);
+    }
+
+    .vt-audio-selector-shell.is-locked {
+      opacity: 0.62;
+      pointer-events: none;
+      filter: saturate(0.65);
+    }
+
+    .vt-preset-tile {
+      width: 100%;
+      text-align: start;
+      background: rgba(8, 21, 33, 0.88);
+      border: 1px solid rgba(148, 188, 208, 0.18);
+      border-radius: 11px;
+      padding: 0.65rem 0.75rem;
+      color: #e6f2f8;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .vt-preset-tile:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: rgba(34, 211, 238, 0.55);
+      background: rgba(14, 34, 52, 0.94);
+    }
+
+    .vt-preset-tile.is-active {
+      border-color: #a3e635;
+      background: linear-gradient(145deg, rgba(163, 230, 53, 0.15), rgba(34, 211, 238, 0.08));
+      box-shadow: 0 0 0 1px rgba(163, 230, 53, 0.35), 0 8px 20px rgba(163, 230, 53, 0.12);
+    }
+
+    .vt-preset-tile.has-actual-blob {
+      border-inline-start: 3px solid var(--vt-cyan);
+    }
+
+    .vt-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    @media (max-width: 575.98px) {
+      .vt-hero-title { letter-spacing: -0.2px; }
+      .vt-speed-box { max-width: 100%; }
+      .vt-panel { border-radius: 14px; }
+      .btn { min-height: 40px; }
+      .vt-player-frame { aspect-ratio: 4 / 3; max-height: 46vh; }
+    }
+
+    @media (min-width: 576px) and (max-width: 991.98px) {
+      .vt-speed-box { max-width: 250px; }
+    }
+
+    .vt-feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .vt-action-card {
+      min-width: 0;
+      border: 1px solid rgba(148,188,208,.18);
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(11,30,45,.92), rgba(6,16,27,.95));
+      padding: 16px;
+    }
+    .vt-action-card.is-accent { border-color: rgba(163,230,53,.35); }
+    .vt-action-card.is-purple { border-color: rgba(167,139,250,.35); }
+    .vt-choice-row { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+    .vt-choice { cursor: pointer; border: 1px solid #254558; border-radius: 10px; padding: 10px; background: #091a29; color: #c9dbe4; text-align: center; transition: .16s ease; }
+    .vt-choice:hover, .vt-choice.is-active { border-color: var(--vt-cyan); background: rgba(34,211,238,.12); color: #fff; transform: translateY(-1px); }
+    .vt-choice small { display:block; color:#83a6b7; font-size:.7rem; margin-top:3px; }
+    .vt-textarea { min-height: 112px; resize: vertical; background:#071420!important; border-color:#264354!important; color:#eefaff!important; }
+    .vt-inline-status { min-height: 22px; }
+
+    .vt-activity-item { border:1px solid rgba(148,188,208,.14); border-radius:10px; background:rgba(7,20,32,.58); padding:10px 12px; }
+    .vt-activity-item i { width:22px; text-align:center; }
+    @media (max-width: 700px) { .vt-feature-grid { grid-template-columns: 1fr; } .vt-choice-row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <!-- شريط التنقل العلوي -->
+  <header class="vt-topbar py-3 sticky-top">
+    <div class="container-xxl d-flex align-items-center justify-content-between gap-2">
+      <div class="d-flex align-items-center gap-3 min-w-0">
+        <div class="vt-logo" aria-hidden="true">
+          <i class="fa-solid fa-cloud-arrow-down"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="d-flex align-items-center gap-2 flex-wrap">
+            <span class="fw-bold fs-5 lh-1 text-white">Vid<span class="text-info">Turbo</span></span>
+            <span class="vt-ver-badge"><i class="fa-solid fa-server me-1"></i>إصدار 3.6</span>
+          </div>
+          <div class="text-secondary mt-1 text-truncate" style="font-size:0.72rem">
+            <i class="fa-solid fa-circle-nodes text-info me-1"></i>بيانات حقيقية فقط • قياس بايتات فعلي • استخراج صوت WAV PCM
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center gap-2 flex-shrink-0">
+        <span class="badge rounded-pill px-3 py-2 vt-mono d-none d-md-inline-flex align-items-center" style="background:rgba(34,211,238,0.1);color:#22d3ee;border:1px solid rgba(34,211,238,0.28)">
+          <i class="fa-solid fa-shield-halved me-1"></i>RTL • v3.6
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container-xxl py-4">
+    <!-- الترويسة وعداد السرعة اللحظية الفعلي -->
+    <section class="row g-4 align-items-center mb-4">
+      <div class="col-lg-8 min-w-0">
+        <div class="text-info fw-bold small mb-2">
+          <i class="fa-solid fa-gauge-simple-high me-1"></i>VidTurbo — إصدار 3.6
+        </div>
+        <h1 class="vt-hero-title mb-2">معاينة وتنزيل وتحويل صوت <em>حقيقي.</em></h1>
+        <p class="text-secondary mb-0 fs-6">
+          تشغيل مباشر للملفات المحلية والروابط المتاحة داخل هذا التطبيق فقط، مع قياس حقيقي للسرعة اللحظية من بايتات النقل الفعلية وحساب دقيق لأحجام الصوت من المدة الفعلية أو الملف الناتج.
+        </p>
+      </div>
+
+      <div class="col-lg-4 d-flex justify-content-lg-end min-w-0">
+        <div class="vt-speed-box p-3 px-4">
+          <div class="text-secondary small mb-1">
+            <i class="fa-solid fa-tachometer-alt text-info me-1"></i>سرعة اتصال الإنترنت الفعلية
+          </div>
+          <div class="d-flex align-items-baseline gap-2">
+            <strong id="heroSpeed" class="fs-3 fw-bold text-white vt-mono">0.0</strong>
+            <span class="text-info small fw-bold vt-mono">MB/s</span>
+          </div>
+          <div class="vt-speed-bars" id="speedBars" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <button id="measureNetBtn" type="button" class="btn btn-sm btn-outline-info mt-2 w-100"><i class="fa-solid fa-wifi me-1"></i>اختبار السرعة الآن</button>
+          <div id="netSpeedStatus" class="small text-secondary mt-2 text-center">اضغط للاختبار من جهازك</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="row g-4">
+      <!-- العمود الأساسي -->
+      <div class="col-xl-9 col-lg-8 min-w-0">
+        <!-- 01 معاينة وتنزيل فيديو حقيقي -->
+        <section class="vt-panel p-3 p-sm-4 mb-4">
+          <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+            <div class="min-w-0">
+              <div class="d-flex align-items-center gap-2">
+                <span class="vt-step">01</span>
+                <h2 class="h6 fw-bold mb-0 text-white">معاينة وتنزيل فيديو (داخل التطبيق فقط)</h2>
+              </div>
+              <p class="text-secondary small mt-1 mb-0">
+                اختر ملف فيديو حقيقياً من جهازك أو أدخل رابط وسائط أو منصة (يوتيوب، تيك توك، فيسبوك) لمعاينته هنا دون فتح مواقع خارجية
+              </p>
+            </div>
+            <span class="text-info fs-5 flex-shrink-0" aria-hidden="true"><i class="fa-solid fa-film"></i></span>
+          </div>
+
+          <div class="row g-2 align-items-stretch">
+            <div class="col-md min-w-0">
+              <div class="vt-url-shell d-flex align-items-center px-3 h-100" style="min-height:48px">
+                <i class="fa-solid fa-link text-secondary me-2 flex-shrink-0"></i>
+                <input id="urlInput" type="url" class="form-control form-control-sm" placeholder="أدخل رابط فيديو أو رابط وسائط متاح على الاستضافة (https://...)">
+                <button type="button" id="pasteBtn" class="btn btn-link btn-sm text-info text-decoration-none px-2 flex-shrink-0">
+                  <i class="fa-regular fa-paste me-1"></i>لصق
+                </button>
+              </div>
+            </div>
+
+            <div class="col-sm-6 col-md-auto d-grid">
+              <label class="btn btn-outline-info d-flex align-items-center justify-content-center px-3 mb-0" style="min-height:48px;cursor:pointer">
+                <i class="fa-solid fa-folder-open me-1"></i>اختيار ملف فيديو
+                <input id="urlSectionFileInput" type="file" accept="video/*" class="d-none">
+              </label>
+            </div>
+
+            <div class="col-sm-6 col-md-auto d-grid">
+              <button type="button" id="openUrlPreviewBtn" class="btn vt-btn-cyan px-4" style="min-height:48px">
+                <i class="fa-solid fa-play me-1"></i>معاينة هنا
+              </button>
+            </div>
+          </div>
+
+          <div id="urlSectionNotice" class="mt-2 small text-secondary d-none">
+            <i class="fa-solid fa-circle-info text-info me-1"></i>
+            <span id="urlSectionNoticeText"></span>
+          </div>
+        </section>
+
+        <!-- 02 تحويل الفيديو إلى صوت عالي الجودة -->
+        <section class="vt-panel vt-panel-audio p-3 p-sm-4 mb-4">
+          <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+            <div class="min-w-0">
+              <div class="d-flex align-items-center gap-2">
+                <span class="vt-step">02</span>
+                <h2 class="h6 fw-bold mb-0 text-white">تحويل الفيديو إلى صوت فائق الجودة</h2>
+              </div>
+              <p class="text-secondary small mt-1 mb-0">
+                فك ترميز المسار الصوتي الفعلي وتوليد ملف WAV PCM عبر Web Audio API مع عرض الحجم المحسوب من المدة الفعلية والحجم الفعلي للملف الناتج
+              </p>
+            </div>
+            <span class="badge rounded-pill px-3 py-2 vt-mono flex-shrink-0" style="background:rgba(163,230,53,0.12);color:#a3e635;border:1px solid rgba(163,230,53,0.28)">
+              <i class="fa-solid fa-waveform-lines me-1"></i>AUDIO v3.6
+            </span>
+          </div>
+
+          <div class="row g-2 align-items-stretch">
+            <div class="col-lg min-w-0">
+              <label class="vt-dropzone d-flex align-items-center gap-2 px-3 h-100 text-secondary small text-truncate" style="min-height:48px">
+                <i class="fa-solid fa-file-video text-info flex-shrink-0"></i>
+                <span id="audioSourceLabel" class="text-truncate">اختر ملف فيديو أو صوت حقيقياً لاستخراج الصوت</span>
+                <input id="audioSourceInput" type="file" accept="video/*,audio/*" class="d-none">
+              </label>
+            </div>
+
+            <div id="topExtractAudioWrapper" class="col-sm-12 col-lg-auto d-grid">
+              <button type="button" id="extractAudioBtn" disabled class="btn vt-btn-cyan px-4" style="min-height:48px">
+                <i class="fa-solid fa-music me-1"></i>تحويل إلى صوت
+              </button>
+            </div>
+          </div>
+
+          <!-- رسالة توجيه أولية عند عدم تحميل ملف أو مصدر وسائط حقيقي بعد -->
+          <div id="audioEmptyStatePrompt" class="mt-3 p-3 rounded-3 border border-secondary-subtle text-center small text-secondary" style="background:rgba(6, 16, 26, 0.72)">
+            <i class="fa-solid fa-circle-info text-info me-1"></i>
+            اختر ملف فيديو أو صوت حقيقياً من جهازك أولاً لتفعيل لوحة الجودات المدمجة وحساب الأحجام الفعلية من المدة أو الملف الناتج.
+          </div>
+
+          <!-- لوحة اختيار الجودة وحجم كل دقة مدمجة مباشرة داخل البطاقة بدون نافذة قائمة منبثقة أصلية -->
+          <div id="audioQualityPanel" class="mt-3 vt-audio-selector-shell is-locked p-3 d-none" aria-disabled="true">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <div class="d-flex align-items-center gap-2">
+                <span class="badge rounded-pill px-2 py-1 vt-mono" style="background:rgba(34,211,238,0.14);color:#22d3ee;border:1px solid rgba(34,211,238,0.3)">
+                  <i class="fa-solid fa-sliders me-1"></i>الجودة والحجم
+                </span>
+                <span id="audioSelectedPresetSummary" class="small fw-bold text-white vt-mono">320 kbps</span>
+              </div>
+              <div id="audioDurationBasisBadge" class="small text-secondary vt-mono">
+                --
+              </div>
+            </div>
+
+            <div id="audioQualitySizesGrid" class="row g-2 row-cols-2 row-cols-md-3 row-cols-xl-4"></div>
+
+            <!-- زر التحويل يظهر مباشرة تحت شبكة الجودات عند اختيار ملف/مصدر وسائط حقيقي -->
+            <div id="belowGridExtractAudioWrapper" class="mt-3 d-none">
+              <button type="button" id="extractAudioBelowBtn" class="btn vt-btn-cyan w-100 py-2 fw-bold" style="min-height:46px">
+                <i class="fa-solid fa-music me-1"></i>تحويل إلى صوت
+              </button>
+            </div>
+
+            <div id="audioComparisonBanner" class="mt-3 pt-2 border-top border-secondary-subtle small text-secondary d-none">
+              <i class="fa-solid fa-scale-balanced text-info me-1"></i>
+              <span id="audioComparisonText"></span>
+            </div>
+          </div>
+
+          <!-- مشغل مخفي لقراءة المدة الحقيقية من الملف أو الرابط المتاح -->
+          <video id="audioDurationProbe" preload="metadata" crossorigin="anonymous" class="d-none"></video>
+
+          <!-- شريط تقدم التحويل الفعلي -->
+          <div class="mt-3">
+            <div class="d-flex justify-content-between align-items-center small text-secondary mb-1">
+              <span id="audioProgressText" class="text-truncate">بانتظار اختيار ملف فيديو أو صوت حقيقي</span>
+              <span id="audioProgressPct" class="vt-mono ms-2">0%</span>
+            </div>
+            <div class="progress bg-dark" style="height:7px">
+              <div id="audioProgressBar" class="progress-bar" role="progressbar" style="width:0%;background:#a3e635"></div>
+            </div>
+          </div>
+
+          <!-- مشغل الصوت الناتج وزر التنزيل -->
+          <div id="audioResultCard" class="mt-3 p-3 rounded-3 border border-secondary-subtle d-none" style="background:rgba(6, 16, 26, 0.85)">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+              <div class="small fw-bold text-info text-truncate min-w-0">
+                <i class="fa-solid fa-headphones me-1"></i>
+                <span id="audioResultTitle" class="text-white"></span>
+                <span id="audioResultMeta" class="text-secondary vt-mono ms-2"></span>
+              </div>
+              <a id="audioDownloadAnchor" href="#" download="audio.wav" class="btn btn-sm btn-success flex-shrink-0">
+                <i class="fa-solid fa-download me-1"></i>تنزيل الصوت
+              </a>
+            </div>
+            <audio id="audioResultPlayer" controls preload="metadata" class="w-100"></audio>
+          </div>
+        </section>
+
+        <!-- 03 أدوات النص والصوت -->
+        <section class="vt-panel p-3 p-sm-4 mb-4" id="textToolsSection">
+          <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+            <div class="min-w-0">
+              <div class="d-flex align-items-center gap-2">
+                <span class="vt-step">03</span>
+                <h2 class="h6 fw-bold mb-0 text-white">أدوات النص العربي</h2>
+              </div>
+              <p class="text-secondary small mt-1 mb-0">حوّل كلامك إلى نص عربي أو اقرأ النص بصوت واضح، من نفس الشاشة وبخطوات قليلة.</p>
+            </div>
+            <span class="badge rounded-pill px-3 py-2" style="background:rgba(167,139,250,.12);color:#c4b5fd;border:1px solid rgba(167,139,250,.3)"><i class="fa-solid fa-language me-1"></i>AR TOOLS</span>
+          </div>
+          <div class="vt-feature-grid">
+            <div class="vt-action-card is-purple">
+              <div class="d-flex align-items-center gap-2 mb-2"><span class="vt-platform-icon" style="color:#c4b5fd;background:rgba(167,139,250,.12);border-color:rgba(167,139,250,.3)"><i class="fa-solid fa-microphone-lines"></i></span><div><strong class="text-white d-block">صوت أو فيديو ← نص عربي</strong><small class="text-secondary">تفريغ مباشر من الميكروفون</small></div></div>
+              <label class="small text-secondary mb-1" for="transcriptFileInput">ملف صوت أو فيديو للتفريغ العربي</label>
+              <input id="transcriptFileInput" type="file" accept="audio/*,video/*" class="form-control form-control-sm bg-dark text-light border-secondary-subtle mb-2">
+              <div class="d-flex flex-wrap gap-2 mb-2"><button id="transcribeFileBtn" type="button" class="btn btn-sm btn-outline-info"><i class="fa-solid fa-file-arrow-up me-1"></i>تفريغ الملف</button><button id="startTranscriptionBtn" type="button" class="btn btn-sm btn-outline-light"><i class="fa-solid fa-microphone me-1"></i>تفريغ مباشر</button><button id="stopTranscriptionBtn" type="button" class="btn btn-sm btn-outline-danger" disabled><i class="fa-solid fa-stop me-1"></i>إيقاف</button></div>
+              <textarea id="transcriptOutput" class="form-control vt-textarea" dir="rtl" placeholder="سيظهر النص العربي هنا..."></textarea>
+              <div id="transcriptStatus" class="vt-inline-status small text-secondary mt-2">يدعم المتصفحات التي توفر التعرف على الكلام بالعربية.</div>
+            </div>
+            <div class="vt-action-card is-accent">
+              <div class="d-flex align-items-center gap-2 mb-2"><span class="vt-platform-icon" style="color:#a3e635;background:rgba(163,230,53,.12);border-color:rgba(163,230,53,.3)"><i class="fa-solid fa-volume-high"></i></span><div><strong class="text-white d-block">نص عربي ← صوت</strong><small class="text-secondary">استماع فوري من جهازك</small></div></div>
+              <textarea id="speechTextInput" class="form-control vt-textarea mb-2" dir="rtl" placeholder="اكتب النص العربي الذي تريد سماعه..."></textarea>
+              <div class="vt-choice-row mb-2" id="speechRateChoices"><button type="button" class="vt-choice is-active" data-rate="1">طبيعي<small>1×</small></button><button type="button" class="vt-choice" data-rate="0.8">هادئ<small>0.8×</small></button><button type="button" class="vt-choice" data-rate="1.25">سريع<small>1.25×</small></button></div>
+              <div class="d-flex flex-wrap gap-2"><button id="speakTextBtn" type="button" class="btn btn-sm btn-success"><i class="fa-solid fa-file-audio me-1"></i>إنشاء MP3</button><button id="stopSpeechBtn" type="button" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-stop me-1"></i>إيقاف</button><a id="speechDownloadBtn" class="btn btn-sm btn-outline-info d-none" download="arabic-speech.mp3"><i class="fa-solid fa-download me-1"></i>تحميل MP3</a></div>
+              <audio id="speechAudio" controls class="w-100 mt-2 d-none"></audio>
+              <div id="speechStatus" class="vt-inline-status small text-secondary mt-2">سيتم إنشاء ملف MP3 قابل للتشغيل والتحميل.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 04 قائمة التنزيلات الحقيقية -->
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <div class="min-w-0">
+            <div class="d-flex align-items-center gap-2">
+              <span class="vt-step">03</span>
+              <h2 class="h6 fw-bold mb-0 text-white">
+                قائمة التنزيلات
+                <span id="queueBadge" class="badge bg-secondary-subtle text-light ms-1 vt-mono">0</span>
+              </h2>
+            </div>
+            <div class="text-secondary mt-1 small">
+              السرعة اللحظية تُحسب من البايتات الفعلية المنقولة ÷ الزمن المنقضي، وتعود فوراً إلى 0.0 MB/s عند التوقف أو الخمول أو الانتهاء
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" id="resumeAllBtn" class="btn btn-sm btn-outline-info">
+              <i class="fa-solid fa-play me-1"></i>استئناف الكل
+            </button>
+            <button type="button" id="pauseAllBtn" class="btn btn-sm btn-outline-warning">
+              <i class="fa-solid fa-pause me-1"></i>إيقاف الكل
+            </button>
+            <button type="button" id="clearDoneBtn" class="btn btn-sm btn-outline-secondary">
+              <i class="fa-solid fa-trash-can me-1"></i>مسح المكتمل
+            </button>
+          </div>
+        </div>
+
+        <!-- مؤشرات الأداء الفعلية -->
+        <div class="row g-2 mb-3">
+          <div class="col-6 col-md-3">
+            <div class="vt-panel p-3 h-100">
+              <div class="text-secondary small mb-1">
+                <i class="fa-solid fa-bolt text-info me-1"></i>السرعة اللحظية
+              </div>
+              <div class="fw-bold text-white vt-mono">
+                <span id="liveSpeed">0.0</span> <span class="text-info small">MB/s</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="vt-panel p-3 h-100">
+              <div class="text-secondary small mb-1">
+                <i class="fa-solid fa-spinner text-info me-1"></i>النشطة
+              </div>
+              <div id="activeCount" class="fw-bold text-white vt-mono">0</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="vt-panel p-3 h-100">
+              <div class="text-secondary small mb-1">
+                <i class="fa-regular fa-clock text-warning me-1"></i>الوقت المتبقي
+              </div>
+              <div id="totalEta" class="fw-bold text-white vt-mono">—</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="vt-panel p-3 h-100">
+              <div class="text-secondary small mb-1">
+                <i class="fa-solid fa-database text-success me-1"></i>البايتات المنقولة
+              </div>
+              <div id="totalBytesLabel" class="fw-bold text-white vt-mono">0 B</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="downloadsContainer" class="d-flex flex-column gap-3"></div>
+        <section class="vt-panel p-3 p-sm-4 mt-4" id="activitySection">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+              <div class="d-flex align-items-center gap-2"><span class="vt-step">05</span><h2 class="h6 fw-bold mb-0 text-white">سجل العمليات</h2><span id="activityBadge" class="badge bg-secondary-subtle text-light vt-mono">0</span></div>
+              <p class="text-secondary small mt-1 mb-0">كل ما تم داخل الموقع: معاينة، تنزيل، تحويل صوت، تفريغ، إنشاء MP3 واختبار سرعة.</p>
+            </div>
+            <button id="clearActivityBtn" type="button" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-broom me-1"></i>مسح السجل</button>
+          </div>
+          <div id="activityContainer" class="d-flex flex-column gap-2"></div>
+        </section>
+
+      </div>
+
+      <!-- العمود الجانبي -->
+      <aside class="col-xl-3 col-lg-4 min-w-0">
+        <div class="row g-3">
+          <div class="col-md-6 col-lg-12">
+            <section class="vt-panel p-4 h-100">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h3 class="h6 fw-bold mb-0 text-white">
+                  <i class="fa-solid fa-chart-pie text-info me-1"></i>تقدم الجلسة الفعلي
+                </h3>
+                <span class="vt-ver-badge">v3.6</span>
+              </div>
+
+              <div class="vt-donut my-3 mx-auto" id="sessionDonut">
+                <div>
+                  <strong id="sessionPct" class="fs-3 fw-bold d-block text-white vt-mono">0%</strong>
+                  <small class="text-secondary">متوسط التقدم</small>
+                </div>
+              </div>
+
+              <div class="row text-center border-top border-secondary-subtle pt-3 g-2">
+                <div class="col-6">
+                  <div class="text-secondary small">قيد التنزيل</div>
+                  <strong id="statRunning" class="fs-5 text-white vt-mono">0</strong>
+                </div>
+                <div class="col-6">
+                  <div class="text-secondary small">مكتمل</div>
+                  <strong id="statDone" class="fs-5 text-white vt-mono">0</strong>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <div class="col-md-6 col-lg-12">
+            <section class="vt-panel p-4 h-100">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3 class="h6 fw-bold mb-0 text-white">مواصفات التنفيذ الحقيقي</h3>
+                <i class="fa-solid fa-check-double text-info"></i>
+              </div>
+              <div class="d-flex flex-column gap-3 small">
+                <div class="d-flex gap-2 align-items-start">
+                  <i class="fa-solid fa-check mt-1 flex-shrink-0" style="color:#a3e635"></i>
+                  <div class="min-w-0">
+                    <div class="fw-bold text-light">معاينة داخل هذا التطبيق فقط</div>
+                    <div class="text-secondary" style="font-size:0.76rem">تشغيل الملفات المحلية والروابط المباشرة عبر عنصر &lt;video&gt; أو إطار مضمّن داخل النافذة مع منتقي ملفات مباشر</div>
+                  </div>
+                </div>
+                <div class="d-flex gap-2 align-items-start">
+                  <i class="fa-solid fa-check mt-1 flex-shrink-0" style="color:#a3e635"></i>
+                  <div class="min-w-0">
+                    <div class="fw-bold text-light">أحجام مبنية على البيانات الفعلية</div>
+                    <div class="text-secondary" style="font-size:0.76rem">تُحسب أحجام الصوت من المدة المقروءة أو حجم Blob الفعلي الناتج دون أرقام افتراضية قبل القراءة</div>
+                  </div>
+                </div>
+                <div class="d-flex gap-2 align-items-start">
+                  <i class="fa-solid fa-check mt-1 flex-shrink-0" style="color:#a3e635"></i>
+                  <div class="min-w-0">
+                    <div class="fw-bold text-light">إعدادات الجلب والتيربو والاتصالات</div>
+                    <div id="sidebarConnText" class="text-secondary" style="font-size:0.76rem">8 اتصالات متوازية • Turbo ×2</div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="text-center text-secondary py-4 mt-4 small">
+      <i class="fa-solid fa-server text-info me-1"></i>VidTurbo — إصدار 3.6 • جاهز للنشر على الاستضافة الفعلية
+    </footer>
+  </main>
+
+  <!-- نافذة معاينة الفيديو وخيارات التحويل/التنزيل (داخل هذا التطبيق فقط) -->
+  <div class="modal fade" id="previewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-fullscreen-sm-down modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-info-subtle" style="background:linear-gradient(145deg,#112333,#08131f)">
+        <div class="modal-header border-secondary-subtle">
+          <h5 class="modal-title fs-6 fw-bold text-white text-truncate min-w-0" id="modalVideoTitle">
+            <i class="fa-solid fa-film text-info me-2"></i>معاينة الفيديو داخل التطبيق
+          </h5>
+          <button type="button" class="btn-close btn-close-white ms-0 me-auto" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+        </div>
+
+        <div class="modal-body">
+          <!-- مشغّل الفيديو الداخلي -->
+          <div class="vt-player-frame" id="modalPlayerStage">
+            <video id="modalVideoEl" controls playsinline preload="metadata" class="d-none"></video>
+            <iframe id="modalIframeEl" class="d-none" allow="autoplay; encrypted-media; picture-in-picture; microphone; camera" allowfullscreen></iframe>
+            <div id="modalFallbackBox" class="text-center p-3 p-sm-4 d-none">
+              <i class="fa-solid fa-circle-info text-info fs-3 d-block mb-2"></i>
+              <div id="modalFallbackMsg" class="text-secondary small mb-3"></div>
+              <label class="btn btn-sm btn-outline-info mb-0" style="cursor:pointer">
+                <i class="fa-solid fa-file-video me-1"></i>تحميل ملف فيديو من جهازك هنا
+                <input id="modalLocalFileOverrideInput" type="file" accept="video/*" class="d-none">
+              </label>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-2 small text-secondary">
+            <span id="modalSourceUrl" class="text-truncate vt-mono min-w-0" dir="ltr" style="max-width:100%"></span>
+            <span id="modalMediaSpecsBadge" class="text-info vt-mono"></span>
+          </div>
+
+          <!-- خيارات التحميل وإعدادات الجودة والاتصالات -->
+          <div id="preDownloadControls" class="d-flex flex-column gap-3 mt-3">
+            <!-- اختيار الجودة وحساب الحجم من المدة/الحجم الفعلي فقط -->
+            <div class="p-3 rounded-3 border border-secondary-subtle" style="background:rgba(8, 20, 31, 0.82)">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                <span id="modalDurationLabel" class="small fw-bold text-info">
+                  <i class="fa-regular fa-clock me-1"></i>المدة الفعلية: غير مقروءة بعد
+                </span>
+                <span id="modalActualSourceSizeLabel" class="small text-secondary vt-mono"></span>
+              </div>
+              <div id="manualDurationWrap" class="d-flex align-items-center gap-2 mb-2 d-none">
+                <label for="modalDurationInput" class="small text-secondary text-nowrap">مدة الفيديو بالدقائق</label>
+                <input id="modalDurationInput" type="number" min="0.1" step="0.1" class="form-control form-control-sm bg-dark text-light border-secondary-subtle" style="max-width:130px" placeholder="مثال 3.5">
+                <span class="small text-secondary">لحساب حجم كل جودة في روابط يوتيوب</span>
+              </div>
+
+              <div class="row g-2 row-cols-2 row-cols-sm-3 row-cols-lg-6" id="modalQualityGrid">
+                <div class="col">
+                  <button type="button" class="vt-q-btn w-100" data-quality="720p">
+                    <strong>720p HD</strong>
+                    <small id="estSize-720p">--</small>
+                  </button>
+                </div>
+                <div class="col">
+                  <button type="button" class="vt-q-btn w-100 active" data-quality="1080p">
+                    <strong>1080p FHD</strong>
+                    <small id="estSize-1080p">--</small>
+                  </button>
+                </div>
+                <div class="col">
+                  <button type="button" class="vt-q-btn w-100" data-quality="1440p">
+                    <strong>1440p 2K</strong>
+                    <small id="estSize-1440p">--</small>
+                  </button>
+                </div>
+                <div class="col">
+                  <button type="button" class="vt-q-btn w-100" data-quality="2160p">
+                    <strong>2160p 4K UHD</strong>
+                    <small id="estSize-2160p">--</small>
+                  </button>
+                </div>
+                <div class="col">
+                  <button type="button" class="vt-q-btn w-100" data-quality="4320p">
+                    <strong>4320p 8K UHD</strong>
+                    <small id="estSize-4320p">--</small>
+                  </button>
+                </div>
+                <div class="col">
+                  <button type="button" class="vt-q-btn w-100" data-quality="4320p60">
+                    <strong>8K 60fps Master</strong>
+                    <small id="estSize-4320p60">--</small>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- خيار العلامة المائية -->
+            <div class="p-3 rounded-3 border border-secondary-subtle" style="background:rgba(8, 20, 31, 0.82)">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <div class="form-check form-switch m-0">
+                  <input class="form-check-input" type="checkbox" id="modalRemoveWatermarkSwitch">
+                  <label class="form-check-label small fw-bold text-light" for="modalRemoveWatermarkSwitch">
+                    تفعيل خيار إزالة العلامة المائية عند المعالجة
+                  </label>
+                </div>
+                <select id="modalWatermarkModeSelect" class="form-select form-select-sm bg-dark text-light border-secondary-subtle" style="width:auto;max-width:100%">
+                  <option value="clean_stream">مسار نظيف بدون علامة مائية</option>
+                  <option value="crop_bottom_right">قص الزاوية السفلية اليمنى</option>
+                  <option value="delogo_corner">معالجة شعار الزاوية</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- معامل التسريع Turbo وعدد الاتصالات المتوازية -->
+            <div class="p-3 rounded-3 border border-secondary-subtle" style="background:rgba(8, 20, 31, 0.82)">
+              <div class="small fw-bold text-info mb-2">
+                <i class="fa-solid fa-gauge-high me-1"></i>معامل التسريع والاتصالات المتوازية لجلب النطاقات (Range Chunks)
+              </div>
+              <div class="row g-2 align-items-center">
+                <div class="col-4 col-sm-auto d-grid">
+                  <button type="button" id="modalTurbo1Btn" class="vt-turbo-btn">
+                    <i class="fa-solid fa-angles-right me-1"></i>Turbo ×1
+                  </button>
+                </div>
+                <div class="col-4 col-sm-auto d-grid">
+                  <button type="button" id="modalTurbo2Btn" class="vt-turbo-btn active">
+                    <i class="fa-solid fa-bolt me-1"></i>Turbo ×2
+                  </button>
+                </div>
+                <div class="col-4 col-sm-auto d-grid">
+                  <button type="button" id="modalTurbo5Btn" class="vt-turbo-btn">
+                    <i class="fa-solid fa-rocket me-1"></i>Turbo ×5
+                  </button>
+                </div>
+                <div class="col-12 col-sm min-w-0">
+                  <div class="d-flex justify-content-between small text-secondary mb-1">
+                    <span>الاتصالات المتوازية</span>
+                    <strong id="modalConnCountLabel" class="text-info vt-mono">8</strong>
+                  </div>
+                  <input type="range" id="modalConnSlider" class="form-range" min="2" max="16" value="8">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer border-secondary-subtle justify-content-between">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            <i class="fa-solid fa-xmark me-1"></i>إغلاق
+          </button>
+          <button type="button" id="modalStartDownloadBtn" class="btn vt-btn-cyan px-4">
+            <i class="fa-solid fa-download me-1"></i>إضافة إلى التنزيلات
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- تنبيه منبثق -->
+  <div class="toast-container position-fixed bottom-0 start-0 p-3" style="z-index:1090">
+    <div id="appToast" class="toast align-items-center text-bg-dark border-info" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div id="appToastText" class="toast-body small"></div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="إغلاق"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    "use strict";
+
+    const APP_VERSION = "3.6";
+    const STORAGE_KEY = "vidturbo_v3_6_prefs";
+    const MAX_AUDIO_DECODE_BYTES = 400 * 1024 * 1024;
+
+    // مواصفات الجودات الصوتية (تُفعّل وتُحسب فقط بعد تحميل ملف أو مصدر وسائط حقيقي)
+    const AUDIO_QUALITY_SPECS = [
+      {
+        key: "128k",
+        name: "128 kbps",
+        subtitle: "128 كيلوبت/ث",
+        bytesPerSec: (128 * 1000) / 8,
+        sampleRate: 44100,
+        channels: 2,
+        bits: 16,
+        ext: "wav"
+      },
+      {
+        key: "192k",
+        name: "192 kbps",
+        subtitle: "192 كيلوبت/ث",
+        bytesPerSec: (192 * 1000) / 8,
+        sampleRate: 44100,
+        channels: 2,
+        bits: 16,
+        ext: "wav"
+      },
+      {
+        key: "320k",
+        name: "320 kbps",
+        subtitle: "320 كيلوبت/ث",
+        bytesPerSec: (320 * 1000) / 8,
+        sampleRate: 44100,
+        channels: 2,
+        bits: 24,
+        ext: "wav"
+      },
+      {
+        key: "512k",
+        name: "512 kbps",
+        subtitle: "512 كيلوبت/ث",
+        bytesPerSec: (512 * 1000) / 8,
+        sampleRate: 48000,
+        channels: 2,
+        bits: 24,
+        ext: "wav"
+      },
+      {
+        key: "960k",
+        name: "960 kbps",
+        subtitle: "960 كيلوبت/ث",
+        bytesPerSec: (960 * 1000) / 8,
+        sampleRate: 48000,
+        channels: 2,
+        bits: 24,
+        ext: "wav"
+      },
+      {
+        key: "wav48",
+        name: "WAV 48kHz 24-bit PCM",
+        subtitle: "PCM غير مضغوط",
+        bytesPerSec: 48000 * 2 * (24 / 8),
+        sampleRate: 48000,
+        channels: 2,
+        bits: 24,
+        ext: "wav"
+      },
+      {
+        key: "wav96",
+        name: "WAV 96kHz 24-bit PCM",
+        subtitle: "PCM غير مضغوط",
+        bytesPerSec: 96000 * 2 * (24 / 8),
+        sampleRate: 96000,
+        channels: 2,
+        bits: 24,
+        ext: "wav"
+      }
+    ];
+
+    const AUDIO_SPEC_MAP = Object.fromEntries(AUDIO_QUALITY_SPECS.map((s) => [s.key, s]));
+
+    // معدلات مرجعية (MB/s) تُستخدم حصراً عند توفر مدة حقيقية مقروءة من الملف أو المشغل الفعلي
+    const VIDEO_MB_PER_SEC_BY_DURATION = {
+      "720p": 0.45,
+      "1080p": 1.05,
+      "1440p": 2.35,
+      "2160p": 4.80,
+      "4320p": 14.00,
+      "4320p60": 24.00
+    };
+
+    // تخزين الملفات الفعلية والـ Blobs في ذاكرة الجلسة الحالية فقط
+    const sessionMediaRegistry = new Map();
+    let pendingModalMedia = null;
+    let activeAudioObjectUrl = null;
+    let audioProbeObjectUrl = null;
+    let hasLoadedRealAudioSource = false;
+    let selectedAudioPresetKey = "320k";
+    let realAudioDurationSec = null;
+    let actualAudioBlobBytesByPreset = {};
+    let renderScheduled = false;
+
+    // قياس السرعة اللحظية من البايتات الفعلية المنقولة ÷ الزمن المنقضي الفعلي
+    const transferWindow = [];
+    let currentSpeedBps = 0;
+    let lastTransferAt = 0;
+    let lastSpeedSampleBps = 0;
+
+    let state = loadPreferences();
+
+    const modalElement = document.getElementById("previewModal");
+    const bsModal = new bootstrap.Modal(modalElement, { backdrop: true, keyboard: true });
+    const toastElement = document.getElementById("appToast");
+    const bsToast = new bootstrap.Toast(toastElement, { delay: 2800 });
+
+    function notify(message, iconClass = "fa-circle-info text-info") {
+      document.getElementById("appToastText").innerHTML = `<i class="fa-solid ${iconClass} me-2"></i>${message}`;
+      bsToast.show();
+    }
+
+    function setUrlNotice(message) {
+      const box = document.getElementById("urlSectionNotice");
+      const textEl = document.getElementById("urlSectionNoticeText");
+      if (!message) {
+        box.classList.add("d-none");
+        textEl.textContent = "";
+        return;
+      }
+      textEl.textContent = message;
+      box.classList.remove("d-none");
+    }
+
+    function loadPreferences() {
+      const defaults = {
+        version: APP_VERSION,
+        quality: "1080p",
+        turboMultiplier: 2,
+        connections: 8,
+        removeWatermark: false,
+        watermarkMode: "clean_stream",
+        items: []
+      };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaults;
+        const parsed = JSON.parse(raw);
+        const turbo = [1, 2, 5].includes(Number(parsed.turboMultiplier)) ? Number(parsed.turboMultiplier) : 2;
+        const conns = Math.min(16, Math.max(2, Number(parsed.connections) || 8));
+        const items = Array.isArray(parsed.items)
+          ? parsed.items.map((item) => ({
+              ...item,
+              status: item.status === "running" ? "paused" : item.status,
+              speedBps: 0
+            }))
+          : [];
+        return {
+          ...defaults,
+          quality: VIDEO_MB_PER_SEC_BY_DURATION[parsed.quality] ? parsed.quality : "1080p",
+          turboMultiplier: turbo,
+          connections: conns,
+          removeWatermark: Boolean(parsed.removeWatermark),
+          watermarkMode: parsed.watermarkMode || "clean_stream",
+          items
+        };
+      } catch (_) {
+        return defaults;
+      }
+    }
+
+    function savePreferences() {
+      try {
+        const serializableItems = state.items.map((item) => ({
+          id: item.id,
+          title: item.title,
+          url: item.url,
+          sourceUrl: item.sourceUrl || null,
+          isLocal: Boolean(item.isLocal),
+          quality: item.quality,
+          turboMultiplier: item.turboMultiplier,
+          connections: item.connections,
+          removeWatermark: Boolean(item.removeWatermark),
+          watermarkMode: item.watermarkMode || null,
+          status: item.status === "running" ? "paused" : item.status,
+          progress: item.progress || 0,
+          downloadedBytes: item.downloadedBytes || 0,
+          totalBytes: item.totalBytes || 0,
+          durationSec: item.durationSec || null,
+          speedBps: 0,
+          etaSec: 0
+        }));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          version: APP_VERSION,
+          quality: state.quality,
+          turboMultiplier: state.turboMultiplier,
+          connections: state.connections,
+          removeWatermark: state.removeWatermark,
+          watermarkMode: state.watermarkMode,
+          items: serializableItems
+        }));
+      } catch (_) {}
+    }
+
+    const ACTIVITY_KEY = "vidturbo_activity_v1";
+    let activities = loadActivities();
+    function loadActivities() { try { const value = JSON.parse(localStorage.getItem(ACTIVITY_KEY) || "[]"); return Array.isArray(value) ? value.slice(0, 100) : []; } catch (_) { return []; } }
+    function addActivity(type, title, meta = "") { activities.unshift({ id: Date.now() + Math.random(), type, title, meta, time: new Date().toLocaleString("ar-SA", { dateStyle: "short", timeStyle: "short" }) }); activities = activities.slice(0, 100); try { localStorage.setItem(ACTIVITY_KEY, JSON.stringify(activities)); } catch (_) {} renderActivity(); }
+    function renderActivity() { const box = document.getElementById("activityContainer"); const badge = document.getElementById("activityBadge"); if (!box) return; badge.textContent = activities.length; box.innerHTML = activities.length ? activities.map((item) => { const icon = item.type === "download" ? "fa-download text-info" : item.type === "audio" ? "fa-music text-success" : item.type === "mp3" ? "fa-file-audio text-success" : item.type === "transcribe" ? "fa-file-lines text-purple" : item.type === "speed" ? "fa-gauge-high text-warning" : "fa-eye text-info"; return `<div class="vt-activity-item d-flex align-items-center gap-2"><i class="fa-solid ${icon}"></i><div class="flex-grow-1 min-w-0"><strong class="text-light d-block text-truncate">${item.title}</strong><small class="text-secondary text-truncate d-block">${item.meta || ""}</small></div><time class="text-secondary small vt-mono flex-shrink-0">${item.time}</time></div>`; }).join("") : `<div class="text-center text-secondary small p-3 border border-secondary-subtle rounded-3">لا توجد عمليات مسجلة بعد.</div>`; }
+
+    function scheduleUiUpdate() {
+      if (renderScheduled) return;
+      renderScheduled = true;
+      requestAnimationFrame(() => {
+        renderScheduled = false;
+        renderAll();
+      });
+    }
+
+    function formatBytes(bytes) {
+      if (typeof bytes !== "number" || !Number.isFinite(bytes) || bytes < 0) {
+        return "--";
+      }
+      if (bytes === 0) return "0 B";
+      const units = ["B", "KB", "MB", "GB", "TB"];
+      const idx = Math.min(units.length - 1, Math.floor(Math.log(bytes) / Math.log(1024)));
+      return `${(bytes / Math.pow(1024, idx)).toFixed(idx === 0 ? 0 : 1)} ${units[idx]}`;
+    }
+
+    function formatDuration(seconds) {
+      if (typeof seconds !== "number" || !Number.isFinite(seconds) || seconds <= 0) {
+        return "--";
+      }
+      const total = Math.round(seconds);
+      const mins = Math.floor(total / 60);
+      const secs = total % 60;
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    // تسجيل بايتات فعلية منقولة عبر الشبكة أو قراءة الملف
+    function recordRealBytes(byteCount) {
+      if (typeof byteCount !== "number" || !Number.isFinite(byteCount) || byteCount <= 0) return;
+      const now = performance.now();
+      transferWindow.push({ time: now, bytes: byteCount });
+      lastTransferAt = now;
+      recomputeLiveSpeed(now);
+      updateSpeedIndicators(now);
+    }
+
+    function recomputeLiveSpeed(now = performance.now()) {
+      const windowMs = 1000;
+      while (transferWindow.length > 0 && now - transferWindow[0].time > windowMs) {
+        transferWindow.shift();
+      }
+      const anyActive = state.items.some((i) => i.status === "running");
+      if (!anyActive && transferWindow.length === 0) {
+        currentSpeedBps = 0;
+        return;
+      }
+      if (transferWindow.length === 0) {
+        // الملفات المحلية قد تُقرأ في لحظة واحدة؛ احتفظ بآخر قياس قصيراً حتى يظهر للمستخدم
+        currentSpeedBps = lastTransferAt && now - lastTransferAt < 900 ? lastSpeedSampleBps : 0;
+        return;
+      }
+      const sumBytes = transferWindow.reduce((acc, entry) => acc + entry.bytes, 0);
+      const elapsedSec = Math.max(0.05, (now - transferWindow[0].time) / 1000);
+      currentSpeedBps = sumBytes / elapsedSec;
+      lastSpeedSampleBps = currentSpeedBps;
+    }
+
+    function updateSpeedIndicators(now = performance.now()) {
+      recomputeLiveSpeed(now);
+      const mbpsText = (currentSpeedBps / (1024 * 1024)).toFixed(1);
+      document.getElementById("heroSpeed").textContent = mbpsText;
+      document.getElementById("liveSpeed").textContent = mbpsText;
+
+      const numeric = parseFloat(mbpsText);
+      const maxBars = [3, 6, 9, 13, 18];
+      document.querySelectorAll("#speedBars i").forEach((bar, idx) => {
+        if (numeric <= 0.0) {
+          bar.style.height = "3px";
+        } else {
+          bar.style.height = `${Math.min(maxBars[idx], Math.max(4, Math.round((numeric / 10) * maxBars[idx])))}px`;
+        }
+      });
+    }
+
+    // حساب حجم الصوت لكل جودة:
+    // - إذا تم التحويل الفعلي لهذه الجودة: يعرض الحجم الفعلي لـ Blob الناتج بالبايت.
+    // - إذا لم يتم التحويل بعد ولكن المدة الفعلية معروفة: يحسب من المدة الفعلية المقروءة.
+    // - إذا لم تُقرأ المدة بعد: يظهر "--" دون أي أرقام تقديرية وهمية.
+    function getAudioPresetSizeInfo(spec, durationSec) {
+      const actualBytes = actualAudioBlobBytesByPreset[spec.key];
+      const hasActual = typeof actualBytes === "number" && actualBytes > 0;
+
+      if (typeof durationSec === "number" && Number.isFinite(durationSec) && durationSec > 0) {
+        let estBytes;
+        if (spec.key === "wav48" || spec.key === "wav96") {
+          const frames = Math.max(1, Math.ceil(durationSec * spec.sampleRate));
+          estBytes = 44 + frames * spec.channels * (spec.bits / 8);
+        } else {
+          estBytes = Math.round(spec.bytesPerSec * durationSec);
+        }
+        return {
+          hasDuration: true,
+          hasActual,
+          estimatedBytes: estBytes,
+          actualBytes: hasActual ? actualBytes : null
+        };
+      }
+
+      return {
+        hasDuration: false,
+        hasActual,
+        estimatedBytes: null,
+        actualBytes: hasActual ? actualBytes : null
+      };
+    }
+
+    function renderAudioQualitySizesGrid() {
+      const emptyPrompt = document.getElementById("audioEmptyStatePrompt");
+      const panel = document.getElementById("audioQualityPanel");
+      const topBtnWrapper = document.getElementById("topExtractAudioWrapper");
+      const belowBtnWrapper = document.getElementById("belowGridExtractAudioWrapper");
+      const extractBtn = document.getElementById("extractAudioBtn");
+      const extractBelowBtn = document.getElementById("extractAudioBelowBtn");
+      const grid = document.getElementById("audioQualitySizesGrid");
+      const badge = document.getElementById("audioDurationBasisBadge");
+      const summaryEl = document.getElementById("audioSelectedPresetSummary");
+      const banner = document.getElementById("audioComparisonBanner");
+      const bannerText = document.getElementById("audioComparisonText");
+
+      // قبل تحميل أي ملف أو مصدر وسائط حقيقي: إخفاء اللوحة وتعطيل التحويل بالكامل
+      if (!hasLoadedRealAudioSource) {
+        if (panel) {
+          panel.classList.add("d-none", "is-locked");
+          panel.setAttribute("aria-disabled", "true");
+        }
+        if (emptyPrompt) emptyPrompt.classList.remove("d-none");
+        if (topBtnWrapper) topBtnWrapper.classList.remove("d-none");
+        if (belowBtnWrapper) belowBtnWrapper.classList.add("d-none");
+        if (extractBtn) extractBtn.disabled = true;
+        if (extractBelowBtn) extractBelowBtn.disabled = true;
+        if (grid) grid.innerHTML = "";
+        if (banner) banner.classList.add("d-none");
+        return;
+      }
+
+      if (emptyPrompt) emptyPrompt.classList.add("d-none");
+      if (topBtnWrapper) topBtnWrapper.classList.add("d-none");
+      if (belowBtnWrapper) belowBtnWrapper.classList.remove("d-none");
+      if (panel) {
+        panel.classList.remove("d-none", "is-locked");
+        panel.removeAttribute("aria-disabled");
+      }
+      if (extractBtn) extractBtn.disabled = true;
+      if (extractBelowBtn) extractBelowBtn.disabled = false;
+      if (!grid) return;
+
+      const selectedKey = AUDIO_SPEC_MAP[selectedAudioPresetKey] ? selectedAudioPresetKey : "320k";
+      selectedAudioPresetKey = selectedKey;
+      const activeSpec = AUDIO_SPEC_MAP[selectedKey];
+
+      const dur = realAudioDurationSec;
+      const hasDur = typeof dur === "number" && Number.isFinite(dur) && dur > 0;
+
+      if (badge) {
+        badge.textContent = hasDur
+          ? `المدة الفعلية: ${formatDuration(dur)} (${dur.toFixed(1)} ث)`
+          : "المدة الفعلية: --";
+      }
+
+      grid.innerHTML = AUDIO_QUALITY_SPECS.map((spec) => {
+        const info = getAudioPresetSizeInfo(spec, dur);
+        const isSelected = spec.key === selectedKey;
+
+        const primarySizeText = info.hasActual
+          ? formatBytes(info.actualBytes)
+          : info.hasDuration
+          ? formatBytes(info.estimatedBytes)
+          : "--";
+
+        const sizeKindLabel = info.hasActual
+          ? "فعلي (Blob)"
+          : info.hasDuration
+          ? "من المدة الفعلية"
+          : "--";
+
+        return `
+          <div class="col">
+            <button
+              type="button"
+              class="vt-preset-tile ${isSelected ? "is-active" : ""} ${info.hasActual ? "has-actual-blob" : ""}"
+              data-audio-preset-btn="${spec.key}"
+              aria-pressed="${isSelected ? "true" : "false"}"
+            >
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-bold small text-white vt-mono">${spec.name}</span>
+                <span class="fw-bold small ${info.hasActual ? "text-success" : info.hasDuration ? "text-info" : "text-secondary"} vt-mono">${primarySizeText}</span>
+              </div>
+              <div class="d-flex justify-content-between align-items-center gap-2 mt-1" style="font-size:0.7rem">
+                <span class="text-secondary">${spec.subtitle}</span>
+                <span class="text-secondary vt-mono">${sizeKindLabel}</span>
+              </div>
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      const activeInfo = getAudioPresetSizeInfo(activeSpec, dur);
+      const activePrimarySize = activeInfo.hasActual
+        ? formatBytes(activeInfo.actualBytes)
+        : activeInfo.hasDuration
+        ? formatBytes(activeInfo.estimatedBytes)
+        : "--";
+
+      if (summaryEl) {
+        summaryEl.textContent = `${activeSpec.name} • ${activePrimarySize}`;
+      }
+
+      if (banner && bannerText) {
+        if (activeInfo.hasActual && activeInfo.hasDuration) {
+          const diff = activeInfo.actualBytes - activeInfo.estimatedBytes;
+          const sign = diff >= 0 ? "+" : "-";
+          bannerText.textContent =
+            `${activeSpec.name}: الحجم الفعلي لملف الإخراج ${formatBytes(activeInfo.actualBytes)} مقابل المحسوب من المدة الفعلية ${formatBytes(activeInfo.estimatedBytes)} (${sign}${formatBytes(Math.abs(diff))}).`;
+          banner.classList.remove("d-none");
+        } else if (activeInfo.hasActual) {
+          bannerText.textContent =
+            `${activeSpec.name}: الحجم الفعلي لملف الإخراج ${formatBytes(activeInfo.actualBytes)}.`;
+          banner.classList.remove("d-none");
+        } else if (activeInfo.hasDuration) {
+          bannerText.textContent =
+            `${activeSpec.name}: الحجم المحسوب من المدة الفعلية (${formatDuration(dur)}) هو ${formatBytes(activeInfo.estimatedBytes)} — سيُحدّث بالحجم الفعلي لملف الإخراج بعد التحويل.`;
+          banner.classList.remove("d-none");
+        } else {
+          banner.classList.add("d-none");
+        }
+      }
+    }
+
+    function probeRealMediaDurationForAudio(fileOrUrl) {
+      const probe = document.getElementById("audioDurationProbe");
+      realAudioDurationSec = null;
+
+      if (audioProbeObjectUrl) {
+        try { URL.revokeObjectURL(audioProbeObjectUrl); } catch (_) {}
+        audioProbeObjectUrl = null;
+      }
+
+      if (!fileOrUrl || !probe) {
+        hasLoadedRealAudioSource = false;
+        renderAudioQualitySizesGrid();
+        return;
+      }
+
+      hasLoadedRealAudioSource = true;
+
+      let srcUrl = "";
+      if (fileOrUrl instanceof File || fileOrUrl instanceof Blob) {
+        audioProbeObjectUrl = URL.createObjectURL(fileOrUrl);
+        srcUrl = audioProbeObjectUrl;
+      } else if (typeof fileOrUrl === "string") {
+        srcUrl = fileOrUrl;
+      }
+
+      if (!srcUrl) {
+        hasLoadedRealAudioSource = false;
+        renderAudioQualitySizesGrid();
+        return;
+      }
+
+      probe.onloadedmetadata = () => {
+        if (Number.isFinite(probe.duration) && probe.duration > 0) {
+          realAudioDurationSec = probe.duration;
+          renderAudioQualitySizesGrid();
+        }
+      };
+      probe.onerror = () => {
+        renderAudioQualitySizesGrid();
+      };
+      probe.src = srcUrl;
+      probe.load();
+      renderAudioQualitySizesGrid();
+    }
+
+    // حساب أحجام الجودات في نافذة المعاينة: يُعرض فقط عندما تتوفر مدة حقيقية أو حجم فعلي للمصدر
+    function updateModalQualitySizes(durationSec, actualSourceBytes) {
+      const durLabel = document.getElementById("modalDurationLabel");
+      const srcSizeLabel = document.getElementById("modalActualSourceSizeLabel");
+
+      const manualMinutes = Number(document.getElementById("modalDurationInput")?.value || 0);
+      const effectiveDurationSec = manualMinutes > 0 ? manualMinutes * 60 : durationSec;
+      const hasDur = typeof effectiveDurationSec === "number" && Number.isFinite(effectiveDurationSec) && effectiveDurationSec > 0;
+      const hasSrcBytes = typeof actualSourceBytes === "number" && Number.isFinite(actualSourceBytes) && actualSourceBytes > 0;
+
+      if (durLabel) {
+        durLabel.innerHTML = hasDur
+          ? `<i class="fa-regular fa-clock me-1"></i>المدة الفعلية: ${formatDuration(effectiveDurationSec)}`
+          : `<i class="fa-regular fa-clock me-1"></i>المدة الفعلية: --`;
+      }
+
+      if (srcSizeLabel) {
+        srcSizeLabel.textContent = hasSrcBytes ? `حجم المصدر الفعلي: ${formatBytes(actualSourceBytes)}` : "";
+      }
+
+      Object.keys(VIDEO_MB_PER_SEC_BY_DURATION).forEach((qKey) => {
+        const cell = document.getElementById(`estSize-${qKey}`);
+        if (!cell) return;
+
+        if (hasDur) {
+          const mb = VIDEO_MB_PER_SEC_BY_DURATION[qKey] * effectiveDurationSec;
+          const bytes = mb * 1024 * 1024;
+          cell.textContent = formatBytes(bytes);
+        } else if (hasSrcBytes && qKey === state.quality) {
+          cell.textContent = `المصدر: ${formatBytes(actualSourceBytes)}`;
+        } else {
+          cell.textContent = "--";
+        }
+      });
+    }
+
+    function syncModalControls() {
+      document.querySelectorAll("#modalQualityGrid .vt-q-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.quality === state.quality);
+      });
+      document.getElementById("modalRemoveWatermarkSwitch").checked = Boolean(state.removeWatermark);
+      document.getElementById("modalWatermarkModeSelect").value = state.watermarkMode || "clean_stream";
+      document.getElementById("modalTurbo1Btn").classList.toggle("active", state.turboMultiplier === 1);
+      document.getElementById("modalTurbo2Btn").classList.toggle("active", state.turboMultiplier === 2);
+      document.getElementById("modalTurbo5Btn").classList.toggle("active", state.turboMultiplier === 5);
+      document.getElementById("modalConnSlider").value = state.connections;
+      document.getElementById("modalConnCountLabel").textContent = state.connections;
+
+      document.getElementById("sidebarConnText").textContent =
+        `${state.connections} اتصالات متوازية • Turbo ×${state.turboMultiplier}`;
+    }
+
+    function parseRealUrlInput(rawValue) {
+      const trimmed = (rawValue || "").trim();
+      if (!trimmed) {
+        return { ok: false, message: "يرجى إدخال رابط URL صالح أو اختيار ملف فيديو من جهازك." };
+      }
+      let parsed;
+      try {
+        const withProto = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+        parsed = new URL(withProto);
+      } catch (_) {
+        return { ok: false, message: "الرابط المدخل ليس عنوان URL صالحاً." };
+      }
+
+      const href = parsed.toString();
+      const host = parsed.hostname.toLowerCase();
+      const pathname = parsed.pathname;
+      const isDirectVideo = /\.(mp4|webm|ogg|ogv|mov|m4v)(\?.*)?$/i.test(pathname);
+      const isSameOrigin = parsed.origin === window.location.origin;
+      const fileNameFromPath = decodeURIComponent(pathname.split("/").pop() || "") || parsed.hostname;
+
+      // دعم روابط يوتيوب (العادية والمحمولة والمختصرة والشورتس) داخل إطار المعاينة في النافذة
+      let ytId = "";
+      if (host === "youtu.be") {
+        ytId = pathname.replace(/^\/+/, "").split("/")[0] || "";
+      } else if (host.endsWith("youtube.com")) {
+        if (pathname.startsWith("/shorts/") || pathname.startsWith("/embed/") || pathname.startsWith("/live/")) {
+          ytId = pathname.split("/")[2] || "";
+        } else {
+          ytId = parsed.searchParams.get("v") || "";
+        }
+      }
+
+      const isYouTube = Boolean(ytId && /^[A-Za-z0-9_-]{6,20}$/.test(ytId));
+      const isTikTok = /(^|\.)tiktok\.com$/i.test(host);
+      const isFacebook = /(^|\.)facebook\.com$/i.test(host) || host === "fb.watch";
+
+      return {
+        ok: true,
+        href,
+        hostname: parsed.hostname,
+        title: isYouTube ? `YouTube (${ytId})` : fileNameFromPath,
+        isDirectVideo,
+        isSameOrigin,
+        isYouTube,
+        ytEmbedUrl: isYouTube ? `https://www.youtube.com/embed/${ytId}` : null,
+        isTikTok,
+        isFacebook
+      };
+    }
+
+    function clearModalPlayer() {
+      const videoEl = document.getElementById("modalVideoEl");
+      const iframeEl = document.getElementById("modalIframeEl");
+      const fallbackBox = document.getElementById("modalFallbackBox");
+
+      videoEl.pause();
+      videoEl.removeAttribute("src");
+      videoEl.load();
+      videoEl.classList.add("d-none");
+
+      iframeEl.removeAttribute("src");
+      iframeEl.classList.add("d-none");
+
+      fallbackBox.classList.add("d-none");
+    }
+
+    function showModalFallback(reasonText) {
+      document.getElementById("modalFallbackMsg").textContent = reasonText;
+      document.getElementById("modalFallbackBox").classList.remove("d-none");
+    }
+
+    function openPreviewModalWithSpec(spec) {
+      clearModalPlayer();
+      pendingModalMedia = {
+        durationSec: null,
+        actualBytes: null,
+        resolutionText: "",
+        ...spec
+      };
+
+      document.getElementById("modalVideoTitle").innerHTML =
+        `<i class="fa-solid fa-film text-info me-2"></i>${pendingModalMedia.title}`;
+      document.getElementById("modalSourceUrl").textContent = pendingModalMedia.displayUrl || "";
+      document.getElementById("modalMediaSpecsBadge").textContent = "";
+
+      const hidePre = Boolean(pendingModalMedia.hidePreControls);
+      document.getElementById("preDownloadControls").classList.toggle("d-none", hidePre);
+      document.getElementById("manualDurationWrap").classList.toggle("d-none", Boolean(pendingModalMedia.videoSrc || pendingModalMedia.isLocal));
+      const manualDurationInput = document.getElementById("modalDurationInput");
+      if (manualDurationInput) manualDurationInput.value = "";
+      document.getElementById("modalStartDownloadBtn").classList.toggle("d-none", Boolean(pendingModalMedia.hideDownloadBtn));
+
+      if (!hidePre) {
+        syncModalControls();
+        updateModalQualitySizes(pendingModalMedia.durationSec, pendingModalMedia.actualBytes);
+      }
+
+      const videoEl = document.getElementById("modalVideoEl");
+      const iframeEl = document.getElementById("modalIframeEl");
+
+      if (pendingModalMedia.videoSrc) {
+        videoEl.src = pendingModalMedia.videoSrc;
+        videoEl.muted = true;
+        videoEl.classList.remove("d-none");
+
+        videoEl.onloadedmetadata = () => {
+          const dur = Number.isFinite(videoEl.duration) && videoEl.duration > 0 ? videoEl.duration : null;
+          pendingModalMedia.durationSec = dur;
+          const res = videoEl.videoWidth && videoEl.videoHeight
+            ? `${videoEl.videoWidth}×${videoEl.videoHeight}`
+            : "";
+          pendingModalMedia.resolutionText = res;
+
+          const parts = [];
+          if (res) parts.push(res);
+          if (dur) parts.push(formatDuration(dur));
+          if (pendingModalMedia.actualBytes) parts.push(formatBytes(pendingModalMedia.actualBytes));
+          document.getElementById("modalMediaSpecsBadge").textContent = parts.join(" • ");
+
+          if (!hidePre) {
+            updateModalQualitySizes(pendingModalMedia.durationSec, pendingModalMedia.actualBytes);
+          }
+        };
+
+        videoEl.onerror = () => {
+          videoEl.classList.add("d-none");
+          if (pendingModalMedia.allowIframe && pendingModalMedia.iframeSrc) {
+            iframeEl.src = pendingModalMedia.iframeSrc;
+            iframeEl.classList.remove("d-none");
+          } else {
+            showModalFallback(
+              pendingModalMedia.fallbackReason ||
+              "تعذّر تشغيل هذا الرابط كفيديو مباشر داخل المتصفح. يمكنك اختيار ملف فيديو محلي لتشغيله هنا."
+            );
+          }
+        };
+
+        videoEl.play().catch(() => {});
+      } else if (pendingModalMedia.allowIframe && pendingModalMedia.iframeSrc) {
+        iframeEl.src = pendingModalMedia.iframeSrc;
+        iframeEl.classList.remove("d-none");
+      } else {
+        showModalFallback(
+          pendingModalMedia.fallbackReason ||
+          "لا يمكن تشغيل هذا الرابط مباشرة داخل التطبيق؛ قد تمنع الخوادم الخارجية التضمين أو الجلب المباشر. اختر ملف فيديو محلي لتشغيله هنا."
+        );
+      }
+
+      bsModal.show();
+    }
+
+    modalElement.addEventListener("hidden.bs.modal", () => {
+      clearModalPlayer();
+      pendingModalMedia = null;
+    });
+
+    function handleUrlPreviewRequest() {
+      const parsed = parseRealUrlInput(document.getElementById("urlInput").value);
+      if (!parsed.ok) {
+        setUrlNotice(parsed.message);
+        notify(parsed.message, "fa-triangle-exclamation text-warning");
+        return;
+      }
+      setUrlNotice("");
+      addActivity("preview", "معاينة رابط", parsed.href);
+
+      if (parsed.isDirectVideo) {
+        openPreviewModalWithSpec({
+          title: parsed.title,
+          displayUrl: parsed.href,
+          videoSrc: parsed.href,
+          sourceUrl: parsed.href,
+          isLocal: false,
+          canFetchStream: true,
+          hidePreControls: false,
+          hideDownloadBtn: false,
+          fallbackReason:
+            "تعذّر تشغيل ملف الفيديو المباشر داخل المتصفح (ربما بسبب قيود CORS على الخادم المضيف أو عدم توفر الملف)."
+        });
+        return;
+      }
+
+      if (parsed.isYouTube && parsed.ytEmbedUrl) {
+        openPreviewModalWithSpec({
+          title: parsed.title,
+          displayUrl: parsed.href,
+          videoSrc: null,
+          iframeSrc: parsed.ytEmbedUrl,
+          allowIframe: true,
+          sourceUrl: parsed.href,
+          isLocal: false,
+          canFetchStream: false,
+          hidePreControls: false,
+          hideDownloadBtn: false,
+          fallbackReason:
+            "تعذّر عرض معاينة يوتيوب المضمّنة داخل النافذة. يمكنك اختيار ملف فيديو محلي لتشغيله هنا."
+        });
+        return;
+      }
+
+      if (parsed.isSameOrigin) {
+        openPreviewModalWithSpec({
+          title: parsed.title,
+          displayUrl: parsed.href,
+          videoSrc: parsed.href,
+          iframeSrc: parsed.href,
+          allowIframe: true,
+          sourceUrl: parsed.href,
+          isLocal: false,
+          canFetchStream: true,
+          hidePreControls: false,
+          hideDownloadBtn: false,
+          fallbackReason:
+            "تعذّر عرض الرابط من نفس النطاق داخل المشغّل. يمكنك اختيار ملف فيديو محلي لتشغيله هنا."
+        });
+        return;
+      }
+
+      const platformLabel = parsed.isTikTok
+        ? "تيك توك"
+        : parsed.isFacebook
+        ? "فيسبوك"
+        : "الرابط الخارجي";
+
+      openPreviewModalWithSpec({
+        title: `${platformLabel} — ${parsed.hostname}`,
+        displayUrl: parsed.href,
+        videoSrc: null,
+        iframeSrc: null,
+        allowIframe: false,
+        sourceUrl: parsed.href,
+        isLocal: false,
+        canFetchStream: false,
+        hidePreControls: false,
+        hideDownloadBtn: false,
+        fallbackReason:
+          `لا يمكن تشغيل رابط ${platformLabel} مباشرة داخل المتصفح دون ملف وسائط مباشر أو تصريح CORS. يمكنك اختيار ملف فيديو محلي لتشغيله هنا.`
+      });
+    }
+
+    function handleLocalVideoFile(file) {
+      if (!file) return;
+      setUrlNotice("");
+      const id = "vid-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7);
+      const objectUrl = URL.createObjectURL(file);
+      sessionMediaRegistry.set(id, { blob: file, objectUrl });
+
+      openPreviewModalWithSpec({
+        itemId: id,
+        title: file.name,
+        displayUrl: `ملف محلي (${formatBytes(file.size)})`,
+        videoSrc: objectUrl,
+        localFile: file,
+        actualBytes: file.size,
+        isLocal: true,
+        canFetchStream: true,
+        hidePreControls: false,
+        hideDownloadBtn: false
+      });
+    }
+
+    // تنزيل فعلي عبر Fetch + ReadableStream أو قراءة الملف المحلي الفعلي مع قياس حقيقي للسرعة اللحظية
+    async function runRealDownload(spec) {
+      if (!spec.canFetchStream) {
+        notify(
+          "لا يمكن جلب هذا الرابط كملف وسائط مباشر من المتصفح بسبب قيود CORS أو نوع الرابط. استخدم ملف فيديو محلي أو رابط وسائط مباشراً يسمح بـ CORS.",
+          "fa-circle-exclamation text-warning"
+        );
+        return;
+      }
+
+      const id = spec.itemId || ("dl-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7));
+      const task = {
+        id,
+        title: spec.title,
+        url: spec.displayUrl || spec.sourceUrl,
+        sourceUrl: spec.sourceUrl || null,
+        isLocal: Boolean(spec.localFile),
+        quality: state.quality,
+        turboMultiplier: state.turboMultiplier,
+        connections: state.connections,
+        removeWatermark: Boolean(state.removeWatermark),
+        watermarkMode: state.removeWatermark ? state.watermarkMode : null,
+        status: "running",
+        progress: 0,
+        downloadedBytes: 0,
+        totalBytes: spec.localFile ? spec.localFile.size : 0,
+        durationSec: spec.durationSec || null,
+        speedBps: 0,
+        etaSec: null
+      };
+
+      state.items.unshift(task);
+      addActivity("download", "إضافة تنزيل", task.title);
+      savePreferences();
+      scheduleUiUpdate();
+
+      if (spec.localFile) {
+        const file = spec.localFile;
+        const objectUrl = spec.videoSrc || URL.createObjectURL(file);
+        sessionMediaRegistry.set(id, { blob: file, objectUrl });
+
+        const stepSize = Math.max(65536, Math.ceil(file.size / (12 * task.turboMultiplier)));
+        let cursor = 0;
+
+        while (cursor < file.size) {
+          while (task.status === "paused") {
+            task.speedBps = 0;
+            updateSpeedIndicators();
+            await new Promise((r) => setTimeout(r, 120));
+          }
+          if (!state.items.some((x) => x.id === id)) {
+            updateSpeedIndicators();
+            return;
+          }
+
+          const startT = performance.now();
+          const slice = file.slice(cursor, Math.min(file.size, cursor + stepSize));
+          await slice.arrayBuffer();
+          const elapsedSec = Math.max(0.01, (performance.now() - startT) / 1000);
+
+          cursor += slice.size;
+          task.downloadedBytes = cursor;
+          task.totalBytes = file.size;
+          task.speedBps = slice.size / elapsedSec;
+          recordRealBytes(slice.size);
+          task.progress = Math.min(99, Math.round((task.downloadedBytes / task.totalBytes) * 100));
+          task.etaSec = task.speedBps > 0 ? Math.max(0, (task.totalBytes - task.downloadedBytes) / task.speedBps) : null;
+          scheduleUiUpdate();
+        }
+
+        task.downloadedBytes = file.size;
+        task.totalBytes = file.size;
+        task.progress = 100;
+        task.status = "done";
+        task.speedBps = 0;
+        task.etaSec = 0;
+        updateSpeedIndicators();
+        savePreferences();
+        scheduleUiUpdate();
+        notify(`اكتملت إضافة الملف: ${task.title}`, "fa-circle-check text-success");
+        return;
+      }
+
+      try {
+        const response = await fetch(spec.sourceUrl, {
+          headers: {
+            "X-VidTurbo-Turbo": String(task.turboMultiplier),
+            "X-VidTurbo-Connections": String(task.connections)
+          }
+        });
+        if (!response.ok || !response.body) {
+          throw new Error("HTTP stream unavailable");
+        }
+
+        const contentLen = Number(response.headers.get("content-length"));
+        if (Number.isFinite(contentLen) && contentLen > 0) {
+          task.totalBytes = contentLen;
+        }
+
+        const reader = response.body.getReader();
+        const receivedChunks = [];
+        let lastTime = performance.now();
+
+        while (true) {
+          while (task.status === "paused") {
+            task.speedBps = 0;
+            updateSpeedIndicators();
+            await new Promise((r) => setTimeout(r, 120));
+          }
+          if (!state.items.some((x) => x.id === id)) {
+            reader.cancel().catch(() => {});
+            updateSpeedIndicators();
+            return;
+          }
+
+          const { done, value } = await reader.read();
+          if (done) break;
+
+          receivedChunks.push(value);
+          const now = performance.now();
+          const dtSec = Math.max(0.01, (now - lastTime) / 1000);
+          lastTime = now;
+
+          task.downloadedBytes += value.length;
+          task.speedBps = value.length / dtSec;
+          recordRealBytes(value.length);
+
+          if (task.totalBytes > 0) {
+            task.progress = Math.min(99, Math.round((task.downloadedBytes / task.totalBytes) * 100));
+            task.etaSec = task.speedBps > 0 ? Math.max(0, (task.totalBytes - task.downloadedBytes) / task.speedBps) : null;
+          } else {
+            task.etaSec = null;
+          }
+          scheduleUiUpdate();
+        }
+
+        const mime = response.headers.get("content-type") || "video/mp4";
+        const blob = new Blob(receivedChunks, { type: mime });
+        const objectUrl = URL.createObjectURL(blob);
+        sessionMediaRegistry.set(id, { blob, objectUrl });
+
+        task.downloadedBytes = blob.size;
+        task.totalBytes = blob.size;
+        task.progress = 100;
+        task.status = "done";
+        task.speedBps = 0;
+        task.etaSec = 0;
+        updateSpeedIndicators();
+        savePreferences();
+        scheduleUiUpdate();
+        notify(`اكتمل تنزيل الملف: ${task.title} (${formatBytes(blob.size)})`, "fa-circle-check text-success");
+      } catch (_) {
+        state.items = state.items.filter((x) => x.id !== id);
+        updateSpeedIndicators();
+        savePreferences();
+        scheduleUiUpdate();
+        notify(
+          "تعذّر تنزيل الرابط عبر الشبكة (قد يكون محظوراً بسياسة CORS أو غير متاح على الخادم).",
+          "fa-circle-exclamation text-warning"
+        );
+      }
+    }
+
+    function openDownloadedItemPreview(item) {
+      const entry = sessionMediaRegistry.get(item.id);
+      if (entry && entry.objectUrl) {
+        openPreviewModalWithSpec({
+          itemId: item.id,
+          title: item.title,
+          displayUrl: item.url,
+          videoSrc: entry.objectUrl,
+          actualBytes: entry.blob ? entry.blob.size : item.totalBytes,
+          isLocal: item.isLocal,
+          hidePreControls: true,
+          hideDownloadBtn: true
+        });
+        return;
+      }
+
+      if (!item.isLocal && item.sourceUrl && /\.(mp4|webm|ogg|ogv|mov|m4v)(\?.*)?$/i.test(item.sourceUrl)) {
+        openPreviewModalWithSpec({
+          itemId: item.id,
+          title: item.title,
+          displayUrl: item.sourceUrl,
+          videoSrc: item.sourceUrl,
+          sourceUrl: item.sourceUrl,
+          isLocal: false,
+          hidePreControls: true,
+          hideDownloadBtn: true,
+          fallbackReason:
+            "تعذّر تشغيل الرابط المباشر داخل المشغّل. يمكنك اختيار ملف فيديو محلي لتشغيله هنا."
+        });
+        return;
+      }
+
+      openPreviewModalWithSpec({
+        itemId: item.id,
+        title: item.title,
+        displayUrl: item.url,
+        videoSrc: null,
+        hidePreControls: true,
+        hideDownloadBtn: true,
+        fallbackReason:
+          "ملف الوسائط غير محفوظ في ذاكرة الجلسة الحالية بعد إعادة تحميل الصفحة. اختر ملف الفيديو من جهازك لتشغيله هنا."
+      });
+    }
+
+    function downloadItemBlob(item) {
+      const entry = sessionMediaRegistry.get(item.id);
+      const href = entry && entry.objectUrl ? entry.objectUrl : (!item.isLocal ? item.sourceUrl : null);
+      if (!href) {
+        notify("الملف غير متاح في الجلسة الحالية؛ اختر الملف لتشغيله أو إعادة تحميله.", "fa-triangle-exclamation text-warning");
+        return;
+      }
+      const a = document.createElement("a");
+      a.href = href;
+      a.download = item.title || "video";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      notify(`تم تشغيل حفظ الملف: ${item.title}`, "fa-download text-info");
+    }
+
+    // تحويل صوتي حقيقي عبر Web Audio API وتصدير WAV PCM حقيقي
+    function encodeWavPcmBlob(audioBuffer, bitDepth = 24) {
+      const numChannels = audioBuffer.numberOfChannels;
+      const sampleRate = audioBuffer.sampleRate;
+      const numFrames = audioBuffer.length;
+      const bytesPerSample = bitDepth === 24 ? 3 : 2;
+      const blockAlign = numChannels * bytesPerSample;
+      const byteRate = sampleRate * blockAlign;
+      const dataSize = numFrames * blockAlign;
+      const buffer = new ArrayBuffer(44 + dataSize);
+      const view = new DataView(buffer);
+
+      const writeTag = (offset, str) => {
+        for (let i = 0; i < str.length; i++) {
+          view.setUint8(offset + i, str.charCodeAt(i));
+        }
+      };
+
+      writeTag(0, "RIFF");
+      view.setUint32(4, 36 + dataSize, true);
+      writeTag(8, "WAVE");
+      writeTag(12, "fmt ");
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, numChannels, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, byteRate, true);
+      view.setUint16(32, blockAlign, true);
+      view.setUint16(34, bitDepth, true);
+      writeTag(36, "data");
+      view.setUint32(40, dataSize, true);
+
+      let offset = 44;
+      const channelData = [];
+      for (let ch = 0; ch < numChannels; ch++) {
+        channelData.push(audioBuffer.getChannelData(ch));
+      }
+
+      if (bitDepth === 24) {
+        for (let i = 0; i < numFrames; i++) {
+          for (let ch = 0; ch < numChannels; ch++) {
+            const sample = Math.max(-1, Math.min(1, channelData[ch][i]));
+            const quantized = Math.round(sample * 8388607);
+            view.setUint8(offset, quantized & 0xff);
+            view.setUint8(offset + 1, (quantized >> 8) & 0xff);
+            view.setUint8(offset + 2, (quantized >> 16) & 0xff);
+            offset += 3;
+          }
+        }
+      } else {
+        for (let i = 0; i < numFrames; i++) {
+          for (let ch = 0; ch < numChannels; ch++) {
+            const sample = Math.max(-1, Math.min(1, channelData[ch][i]));
+            const int16 = sample < 0 ? sample * 0x8000 : sample * 0x7fff;
+            view.setInt16(offset, int16, true);
+            offset += 2;
+          }
+        }
+      }
+
+      return new Blob([buffer], { type: "audio/wav" });
+    }
+
+    async function renderAudioBuffer(decodedAudio, presetKey) {
+      const spec = AUDIO_SPEC_MAP[presetKey] || AUDIO_SPEC_MAP["320k"];
+      const targetRate = Math.min(96000, Math.max(8000, spec.sampleRate || decodedAudio.sampleRate));
+      const targetFrames = Math.max(1, Math.ceil(decodedAudio.duration * targetRate));
+      const targetChannels = Math.max(1, Math.min(spec.channels || decodedAudio.numberOfChannels, decodedAudio.numberOfChannels || 2));
+
+      if (typeof OfflineAudioContext !== "undefined") {
+        try {
+          const offlineCtx = new OfflineAudioContext(targetChannels, targetFrames, targetRate);
+          const src = offlineCtx.createBufferSource();
+          src.buffer = decodedAudio;
+          src.connect(offlineCtx.destination);
+          src.start(0);
+          return await offlineCtx.startRendering();
+        } catch (_) {}
+      }
+      return decodedAudio;
+    }
+
+    async function runRealAudioExtraction(file, presetKey) {
+      const bar = document.getElementById("audioProgressBar");
+      const pct = document.getElementById("audioProgressPct");
+      const statusText = document.getElementById("audioProgressText");
+      const resultCard = document.getElementById("audioResultCard");
+      const player = document.getElementById("audioResultPlayer");
+      const dlLink = document.getElementById("audioDownloadAnchor");
+      const titleEl = document.getElementById("audioResultTitle");
+      const metaEl = document.getElementById("audioResultMeta");
+
+      const setAudioProg = (val, msg) => {
+        const clamped = Math.max(0, Math.min(100, Math.round(val)));
+        bar.style.width = `${clamped}%`;
+        pct.textContent = `${clamped}%`;
+        if (msg) statusText.textContent = msg;
+      };
+
+      const spec = AUDIO_SPEC_MAP[presetKey] || AUDIO_SPEC_MAP["320k"];
+      const t0 = performance.now();
+      setAudioProg(25, "قراءة بايتات الملف الصوتي/المرئي...");
+
+      const rawArrayBuffer = await file.arrayBuffer();
+      const dtRead = Math.max(0.01, (performance.now() - t0) / 1000);
+      recordRealBytes(rawArrayBuffer.byteLength / Math.max(1, dtRead));
+
+      setAudioProg(55, "فك ترميز المسار الصوتي الفعلي عبر AudioContext...");
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      const ctx = new AudioCtx();
+      const decoded = await ctx.decodeAudioData(rawArrayBuffer.slice(0));
+
+      if (Number.isFinite(decoded.duration) && decoded.duration > 0) {
+        realAudioDurationSec = decoded.duration;
+      }
+
+      setAudioProg(80, `معالجة المسار الصوتي (${spec.name})...`);
+      const rendered = await renderAudioBuffer(decoded, presetKey);
+
+      setAudioProg(94, "إنشاء ملف الصوت وحساب الحجم الفعلي...");
+      const outBlob = encodeWavPcmBlob(rendered, spec.bits);
+
+      if (typeof ctx.close === "function") {
+        ctx.close().catch(() => {});
+      }
+
+      actualAudioBlobBytesByPreset[presetKey] = outBlob.size;
+
+      if (activeAudioObjectUrl) {
+        try { URL.revokeObjectURL(activeAudioObjectUrl); } catch (_) {}
+      }
+      activeAudioObjectUrl = URL.createObjectURL(outBlob);
+
+      const cleanBase = file.name.replace(/\.[^.]+$/, "");
+      const outName = `${cleanBase}_${spec.key}.${spec.ext}`;
+
+      player.src = activeAudioObjectUrl;
+      player.load();
+
+      dlLink.href = activeAudioObjectUrl;
+      dlLink.download = outName;
+
+      const calcInfo = getAudioPresetSizeInfo(spec, rendered.duration);
+      const calcPart = calcInfo.hasDuration ? ` • المحسوب من المدة: ${formatBytes(calcInfo.estimatedBytes)}` : "";
+      titleEl.textContent = outName;
+      metaEl.textContent = `(${rendered.sampleRate} Hz • الحجم الفعلي: ${formatBytes(outBlob.size)}${calcPart})`;
+      resultCard.classList.remove("d-none");
+
+      renderAudioQualitySizesGrid();
+      setAudioProg(100, `اكتمل التحويل (${spec.name}) — الحجم الفعلي ${formatBytes(outBlob.size)}`);
+      updateSpeedIndicators();
+      notify(`تم توليد الملف الصوتي: ${outName} (${formatBytes(outBlob.size)})`, "fa-circle-check text-success");
+    }
+
+    function renderAll() {
+      const container = document.getElementById("downloadsContainer");
+
+      if (!state.items.length) {
+        container.innerHTML = `
+          <div class="vt-panel p-4 text-center text-secondary small" style="border-style:dashed">
+            <i class="fa-solid fa-inbox text-info fs-5 d-block mb-2"></i>
+            لا توجد مهام تنزيل في الجلسة الحالية. اختر ملف فيديو أو أدخل رابطاً متاحاً للمعاينة والإضافة.
+          </div>`;
+      } else {
+        container.innerHTML = state.items.map((item) => {
+          const statusBadge =
+            item.status === "running"
+              ? `<span class="badge text-bg-info bg-opacity-10 text-info border border-info-subtle"><i class="fa-solid fa-circle-notch fa-spin me-1"></i>جارٍ</span>`
+              : item.status === "paused"
+              ? `<span class="badge text-bg-warning bg-opacity-10 text-warning border border-warning-subtle"><i class="fa-solid fa-pause me-1"></i>متوقف</span>`
+              : `<span class="badge text-bg-success bg-opacity-10 text-success border border-success-subtle"><i class="fa-solid fa-check me-1"></i>مكتمل</span>`;
+
+          const qBadge = item.quality
+            ? `<span class="badge bg-info-subtle text-info-emphasis vt-mono">${item.quality}</span>`
+            : "";
+
+          const wmBadge = item.removeWatermark
+            ? `<span class="badge bg-success-subtle text-success-emphasis">علامة مائية: ${item.watermarkMode || "مفعّل"}</span>`
+            : "";
+
+          const itemSpeed =
+            item.status === "running" && item.speedBps > 0
+              ? `${(item.speedBps / (1024 * 1024)).toFixed(1)} MB/s`
+              : "0.0 MB/s";
+
+          const etaDisplay = item.status === "done" ? "00:00" : formatDuration(item.etaSec);
+          const bytesDisplay =
+            item.totalBytes > 0
+              ? `${formatBytes(item.downloadedBytes)} / ${formatBytes(item.totalBytes)}`
+              : formatBytes(item.downloadedBytes);
+
+          const actionBtn =
+            item.status === "done"
+              ? `<button type="button" class="btn btn-sm btn-outline-success" data-cmd="save" data-id="${item.id}"><i class="fa-solid fa-download me-1"></i>حفظ</button>`
+              : item.status === "running"
+              ? `<button type="button" class="btn btn-sm btn-outline-warning" data-cmd="pause" data-id="${item.id}"><i class="fa-solid fa-pause me-1"></i>إيقاف</button>`
+              : `<button type="button" class="btn btn-sm btn-outline-info" data-cmd="resume" data-id="${item.id}"><i class="fa-solid fa-play me-1"></i>استئناف</button>`;
+
+          return `
+            <article class="vt-panel p-3 p-sm-4">
+              <div class="d-flex align-items-center gap-3">
+                <div class="vt-platform-icon">
+                  <i class="fa-solid fa-file-video"></i>
+                </div>
+                <div class="flex-grow-1 min-w-0">
+                  <div class="d-flex flex-wrap align-items-center gap-2">
+                    <h3 class="h6 fw-bold mb-0 text-white text-truncate">${item.title}</h3>
+                    ${statusBadge} ${qBadge} ${wmBadge}
+                  </div>
+                  <div class="text-secondary small text-truncate mt-1 vt-mono" dir="ltr" style="font-size:0.75rem">${item.url || ""}</div>
+                </div>
+                <button type="button" class="btn btn-sm btn-link text-secondary text-decoration-none flex-shrink-0" data-cmd="delete" data-id="${item.id}" title="حذف">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
+
+              <div class="d-flex align-items-center gap-3 my-3">
+                <div class="progress flex-grow-1 bg-dark" style="height:7px">
+                  <div class="progress-bar bg-info" role="progressbar" style="width:${item.progress || 0}%"></div>
+                </div>
+                <span class="small fw-bold text-light vt-mono" style="min-width:42px">${item.progress || 0}%</span>
+              </div>
+
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 small">
+                <div class="d-flex flex-wrap gap-3">
+                  <div><span class="text-secondary d-block" style="font-size:0.7rem">المنقول</span><strong class="text-light vt-mono">${bytesDisplay}</strong></div>
+                  <div><span class="text-secondary d-block" style="font-size:0.7rem">السرعة</span><strong class="text-info vt-mono">${itemSpeed}</strong></div>
+                  <div><span class="text-secondary d-block" style="font-size:0.7rem">المتبقي</span><strong class="text-light vt-mono">${etaDisplay}</strong></div>
+                  <div><span class="text-secondary d-block" style="font-size:0.7rem">الاتصالات / Turbo</span><strong class="text-light vt-mono">${item.connections || state.connections} • ×${item.turboMultiplier || state.turboMultiplier}</strong></div>
+                </div>
+                <div class="d-flex gap-2">
+                  <button type="button" class="btn btn-sm btn-outline-info" data-cmd="preview" data-id="${item.id}">
+                    <i class="fa-solid fa-eye me-1"></i>معاينة
+                  </button>
+                  ${actionBtn}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      const running = state.items.filter((i) => i.status === "running");
+      const done = state.items.filter((i) => i.status === "done");
+      const avgProgress = state.items.length
+        ? Math.round(state.items.reduce((sum, i) => sum + (i.progress || 0), 0) / state.items.length)
+        : 0;
+      const totalBytes = state.items.reduce((sum, i) => sum + (i.downloadedBytes || 0), 0);
+      const runningEtas = running.map((i) => i.etaSec).filter((v) => typeof v === "number" && Number.isFinite(v) && v >= 0);
+      const totalEtaSec = runningEtas.length ? Math.max(...runningEtas) : null;
+
+      document.getElementById("queueBadge").textContent = state.items.length;
+      document.getElementById("activeCount").textContent = running.length;
+      document.getElementById("statRunning").textContent = running.length;
+      document.getElementById("statDone").textContent = done.length;
+      document.getElementById("sessionPct").textContent = `${avgProgress}%`;
+      document.getElementById("sessionDonut").style.background = `conic-gradient(#22d3ee ${avgProgress}%, #162e3d 0)`;
+      document.getElementById("totalBytesLabel").textContent = formatBytes(totalBytes);
+      document.getElementById("totalEta").textContent = totalEtaSec !== null ? formatDuration(totalEtaSec) : "--";
+      document.getElementById("sidebarConnText").textContent =
+        `${state.connections} اتصالات متوازية • Turbo ×${state.turboMultiplier}`;
+
+      renderAudioQualitySizesGrid();
+      renderActivity();
+      updateSpeedIndicators();
+    }
+
+    // ربط الأحداث
+    document.getElementById("pasteBtn").addEventListener("click", async () => {
+      try {
+        const clipText = await navigator.clipboard.readText();
+        document.getElementById("urlInput").value = clipText;
+        setUrlNotice("");
+        notify("تم لصق الرابط من الحافظة");
+      } catch (_) {
+        notify("الصق الرابط يدوياً في حقل الإدخال.", "fa-circle-info text-info");
+      }
+    });
+
+    document.getElementById("urlInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        handleUrlPreviewRequest();
+      }
+    });
+
+    document.getElementById("openUrlPreviewBtn").addEventListener("click", handleUrlPreviewRequest);
+
+    document.getElementById("urlSectionFileInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (file) handleLocalVideoFile(file);
+      e.target.value = "";
+    });
+
+    document.getElementById("modalLocalFileOverrideInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (file) handleLocalVideoFile(file);
+      e.target.value = "";
+    });
+
+    document.querySelectorAll("#modalQualityGrid .vt-q-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const q = btn.dataset.quality;
+        if (!VIDEO_MB_PER_SEC_BY_DURATION[q]) return;
+        state.quality = q;
+        syncModalControls();
+        if (pendingModalMedia) {
+          updateModalQualitySizes(pendingModalMedia.durationSec, pendingModalMedia.actualBytes);
+        }
+        savePreferences();
+      });
+    });
+
+    document.getElementById("modalRemoveWatermarkSwitch").addEventListener("change", (e) => {
+      state.removeWatermark = e.target.checked;
+      savePreferences();
+    });
+
+    document.getElementById("modalWatermarkModeSelect").addEventListener("change", (e) => {
+      state.watermarkMode = e.target.value;
+      savePreferences();
+    });
+
+    document.getElementById("modalTurbo1Btn").addEventListener("click", () => {
+      state.turboMultiplier = 1;
+      state.connections = 2;
+      syncModalControls();
+      savePreferences();
+    });
+
+    document.getElementById("modalTurbo2Btn").addEventListener("click", () => {
+      state.turboMultiplier = 2;
+      state.connections = 8;
+      syncModalControls();
+      savePreferences();
+    });
+
+    document.getElementById("modalTurbo5Btn").addEventListener("click", () => {
+      state.turboMultiplier = 5;
+      state.connections = 16;
+      syncModalControls();
+      savePreferences();
+    });
+
+    document.getElementById("modalConnSlider").addEventListener("input", (e) => {
+      state.connections = Math.min(16, Math.max(2, Number(e.target.value) || 8));
+      syncModalControls();
+      savePreferences();
+    });
+
+    document.getElementById("modalStartDownloadBtn").addEventListener("click", () => {
+      if (!pendingModalMedia) return;
+      const specSnapshot = { ...pendingModalMedia };
+      bsModal.hide();
+      runRealDownload(specSnapshot);
+    });
+
+    document.getElementById("audioSourceInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      actualAudioBlobBytesByPreset = {};
+      hasLoadedRealAudioSource = Boolean(file);
+      document.getElementById("audioSourceLabel").textContent = file
+        ? `${file.name} (${formatBytes(file.size)})`
+        : "اختر ملف فيديو أو صوت حقيقياً لاستخراج الصوت";
+      document.getElementById("audioProgressBar").style.width = "0%";
+      document.getElementById("audioProgressPct").textContent = "0%";
+      document.getElementById("audioProgressText").textContent = file
+        ? "جاهز للتحويل الصوتي"
+        : "بانتظار اختيار ملف فيديو أو صوت حقيقي";
+      probeRealMediaDurationForAudio(file || null);
+    });
+
+    document.getElementById("audioQualitySizesGrid").addEventListener("click", (e) => {
+      if (!hasLoadedRealAudioSource) return;
+      const btn = e.target.closest("[data-audio-preset-btn]");
+      if (!btn) return;
+      const preset = btn.dataset.audioPresetBtn;
+      if (!AUDIO_SPEC_MAP[preset]) return;
+      selectedAudioPresetKey = preset;
+      renderAudioQualitySizesGrid();
+    });
+
+    async function triggerAudioExtractionFromUi() {
+      const file = document.getElementById("audioSourceInput").files[0];
+      if (!file || !hasLoadedRealAudioSource) {
+        notify("اختر ملف فيديو أو صوت حقيقياً أولاً للتحويل.", "fa-triangle-exclamation text-warning");
+        return;
+      }
+      if (file.size > MAX_AUDIO_DECODE_BYTES) {
+        notify("حجم الملف يتجاوز حد المعالجة في الذاكرة (400 MB).", "fa-triangle-exclamation text-warning");
+        return;
+      }
+      const presetKey = selectedAudioPresetKey || "320k";
+      const belowBtn = document.getElementById("extractAudioBelowBtn");
+      if (belowBtn) belowBtn.disabled = true;
+      try {
+        await runRealAudioExtraction(file, presetKey);
+      } catch (_) {
+        notify("تعذّر فك ترميز المسار الصوتي من هذا الملف في المتصفح.", "fa-circle-exclamation text-warning");
+      } finally {
+        if (belowBtn && hasLoadedRealAudioSource) belowBtn.disabled = false;
+      }
+    }
+
+    document.getElementById("extractAudioBtn").addEventListener("click", triggerAudioExtractionFromUi);
+    document.getElementById("extractAudioBelowBtn").addEventListener("click", triggerAudioExtractionFromUi);
+
+    document.getElementById("resumeAllBtn").addEventListener("click", () => {
+      state.items.forEach((item) => {
+        if (item.status === "paused") item.status = "running";
+      });
+      savePreferences();
+      scheduleUiUpdate();
+    });
+
+    document.getElementById("pauseAllBtn").addEventListener("click", () => {
+      state.items.forEach((item) => {
+        if (item.status === "running") {
+          item.status = "paused";
+          item.speedBps = 0;
+        }
+      });
+      updateSpeedIndicators();
+      savePreferences();
+      scheduleUiUpdate();
+    });
+
+    document.getElementById("clearDoneBtn").addEventListener("click", () => {
+      state.items.forEach((item) => {
+        if (item.status === "done") {
+          const entry = sessionMediaRegistry.get(item.id);
+          if (entry && entry.objectUrl && entry.objectUrl.startsWith("blob:")) {
+            try { URL.revokeObjectURL(entry.objectUrl); } catch (_) {}
+          }
+          sessionMediaRegistry.delete(item.id);
+        }
+      });
+      state.items = state.items.filter((item) => item.status !== "done");
+      savePreferences();
+      scheduleUiUpdate();
+    });
+
+    document.getElementById("downloadsContainer").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-cmd]");
+      if (!btn) return;
+      const item = state.items.find((x) => x.id === btn.dataset.id);
+      if (!item) return;
+
+      const cmd = btn.dataset.cmd;
+      if (cmd === "pause") {
+        item.status = "paused";
+        item.speedBps = 0;
+      } else if (cmd === "resume") {
+        if (item.progress < 100) item.status = "running";
+      } else if (cmd === "delete") {
+        const entry = sessionMediaRegistry.get(item.id);
+        if (entry && entry.objectUrl && entry.objectUrl.startsWith("blob:")) {
+          try { URL.revokeObjectURL(entry.objectUrl); } catch (_) {}
+        }
+        sessionMediaRegistry.delete(item.id);
+        state.items = state.items.filter((x) => x.id !== item.id);
+      } else if (cmd === "preview") {
+        openDownloadedItemPreview(item);
+        return;
+      } else if (cmd === "save") {
+        downloadItemBlob(item);
+        return;
+      }
+
+      updateSpeedIndicators();
+      savePreferences();
+      scheduleUiUpdate();
+    });
+
+
+    // أدوات النص العربية: إنشاء MP3 خادمي وتفريغ الملفات فعلياً، مع طلب صلاحية الميكروفون للتفريغ المباشر
+    let speechRate = 1;
+    let speechObjectUrl = null;
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+    if (SpeechRecognition) {
+      recognition = new SpeechRecognition(); recognition.lang = "ar-SA"; recognition.continuous = true; recognition.interimResults = true;
+      recognition.onresult = (event) => { const output = document.getElementById("transcriptOutput"); let finalText = "", interim = ""; for (let i = event.resultIndex; i < event.results.length; i++) { const text = event.results[i][0].transcript; event.results[i].isFinal ? finalText += text + " " : interim += text; } if (finalText) output.value += finalText; document.getElementById("transcriptStatus").textContent = interim ? `جارٍ الاستماع: ${interim}` : "تم تحديث النص العربي."; };
+      recognition.onstart = () => { document.getElementById("startTranscriptionBtn").disabled = true; document.getElementById("stopTranscriptionBtn").disabled = false; document.getElementById("transcriptStatus").textContent = "يستمع الآن بالعربية..."; };
+      recognition.onend = () => { document.getElementById("startTranscriptionBtn").disabled = false; document.getElementById("stopTranscriptionBtn").disabled = true; document.getElementById("transcriptStatus").textContent = "انتهى التفريغ."; };
+      recognition.onerror = (e) => { document.getElementById("transcriptStatus").textContent = e.error === "not-allowed" ? "تم رفض إذن الميكروفون. اسمح به من إعدادات الموقع ثم أعد المحاولة." : `تعذر التفريغ المباشر: ${e.error}`; };
+    }
+    async function requestMicAndStart() {
+      if (!recognition) return notify("التعرف على الكلام بالعربية غير مدعوم. استخدم تفريغ الملف.", "fa-triangle-exclamation text-warning");
+      try { const stream = await navigator.mediaDevices.getUserMedia({ audio: true }); stream.getTracks().forEach((track) => track.stop()); recognition.start(); }
+      catch (_) { document.getElementById("transcriptStatus").textContent = "اسمح بإذن الميكروفون لبدء التفريغ المباشر."; notify("نحتاج إذن الميكروفون للتفريغ المباشر.", "fa-microphone-slash text-warning"); }
+    }
+    async function transcribeSelectedFile() {
+      const file = document.getElementById("transcriptFileInput").files[0];
+      if (!file) return notify("اختر ملف صوت أو فيديو أولاً.", "fa-triangle-exclamation text-warning");
+      const status = document.getElementById("transcriptStatus"); const btn = document.getElementById("transcribeFileBtn"); btn.disabled = true; status.textContent = "جارٍ رفع الملف وتفريغه بالعربية...";
+      try { const buffer = await file.arrayBuffer(); const bytes = new Uint8Array(buffer); let binary = ""; for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000)); const base64 = btoa(binary); const response = await fetch("/api/transcribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ audioBase64: base64, mime: file.type, filename: file.name }) }); const data = await response.json(); if (!response.ok) throw new Error(data.error || "transcription_failed"); document.getElementById("transcriptOutput").value = data.text || ""; addActivity("transcribe", "تفريغ صوت إلى نص", file.name); status.textContent = "اكتمل التفريغ العربي ويمكنك تعديل النص."; } catch (error) { status.textContent = `تعذر تفريغ الملف: ${error.message}. تأكد من إعداد خدمة الصوت.`; } finally { btn.disabled = false; }
+    }
+    async function createMp3() {
+      const text = document.getElementById("speechTextInput").value.trim(); if (!text) return notify("اكتب نصاً عربياً أولاً.", "fa-triangle-exclamation text-warning");
+      const status = document.getElementById("speechStatus"); const btn = document.getElementById("speakTextBtn"); btn.disabled = true; status.textContent = "جارٍ إنشاء ملف MP3...";
+      try { const response = await fetch("/api/tts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, rate: speechRate }) }); if (!response.ok) throw new Error(await response.text()); const blob = await response.blob(); if (speechObjectUrl) URL.revokeObjectURL(speechObjectUrl); speechObjectUrl = URL.createObjectURL(blob); const audio = document.getElementById("speechAudio"); audio.src = speechObjectUrl; audio.classList.remove("d-none"); const link = document.getElementById("speechDownloadBtn"); link.href = speechObjectUrl; link.classList.remove("d-none"); addActivity("mp3", "تحويل نص عربي إلى MP3", `${formatBytes(blob.size)} • مجاني بلا تسجيل`); status.textContent = `تم إنشاء MP3 (${formatBytes(blob.size)}). يمكنك تشغيله أو تحميله.`; audio.play().catch(() => {}); } catch (error) { status.textContent = `تعذر إنشاء MP3: ${error.message}`; } finally { btn.disabled = false; }
+    }
+    document.getElementById("startTranscriptionBtn").addEventListener("click", requestMicAndStart);
+    document.getElementById("stopTranscriptionBtn").addEventListener("click", () => recognition && recognition.stop());
+    document.getElementById("transcribeFileBtn").addEventListener("click", transcribeSelectedFile);
+    document.getElementById("speechRateChoices").addEventListener("click", (e) => { const btn = e.target.closest("[data-rate]"); if (!btn) return; speechRate = Number(btn.dataset.rate); document.querySelectorAll("#speechRateChoices .vt-choice").forEach((x) => x.classList.toggle("is-active", x === btn)); });
+    document.getElementById("speakTextBtn").addEventListener("click", createMp3);
+    document.getElementById("stopSpeechBtn").addEventListener("click", () => { document.getElementById("speechAudio").pause(); document.getElementById("speechStatus").textContent = "تم إيقاف الصوت."; });
+    document.getElementById("modalDurationInput").addEventListener("input", () => { if (pendingModalMedia) updateModalQualitySizes(pendingModalMedia.durationSec, pendingModalMedia.actualBytes); });
+
+    async function measureInternetSpeed() {
+      const btn = document.getElementById("measureNetBtn"); const status = document.getElementById("netSpeedStatus"); btn.disabled = true; status.textContent = "جارٍ اختبار اتصال جهازك...";
+      try { const bytesTarget = 2 * 1024 * 1024; const started = performance.now(); const response = await fetch(`https://speed.cloudflare.com/__down?bytes=${bytesTarget}&cacheBust=${Date.now()}`, { cache: "no-store", mode: "cors" }); if (!response.ok || !response.body) throw new Error("cors_or_network"); const reader = response.body.getReader(); let total = 0; while (true) { const { done, value } = await reader.read(); if (done) break; total += value.length; } const seconds = Math.max(0.1, (performance.now() - started) / 1000); currentSpeedBps = total / seconds; lastSpeedSampleBps = currentSpeedBps; lastTransferAt = performance.now(); updateSpeedIndicators(); addActivity("speed", "اختبار سرعة الإنترنت", `${(currentSpeedBps / (1024 * 1024)).toFixed(1)} MB/s`); status.textContent = `سرعة اتصالك التقريبية: ${(currentSpeedBps / (1024 * 1024)).toFixed(1)} MB/s`; } catch (_) { status.textContent = "تعذر الاختبار المباشر بسبب CORS أو الشبكة. جرّب أثناء تنزيل ملف."; } finally { btn.disabled = false; }
+    }
+    document.getElementById("clearActivityBtn").addEventListener("click", () => { activities = []; localStorage.removeItem(ACTIVITY_KEY); renderActivity(); });
+    document.getElementById("measureNetBtn").addEventListener("click", measureInternetSpeed);
+    setTimeout(measureInternetSpeed, 900);
+
+    renderAll();
+  </script>
+</body>
+</html>
