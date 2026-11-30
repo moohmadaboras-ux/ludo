@@ -1,0 +1,7 @@
+PORT=10000
+FRONTEND_ORIGIN=https://lodo.free.je
+MAX_DOWNLOAD_MB=300
+MAX_DURATION_SECONDS=3600
+DOWNLOAD_TIMEOUT_MS=600000
+ALLOWED_DOMAINS=youtube.com,youtu.be,tiktok.com,facebook.com,fb.watch,instagram.com,x.com,twitter.com,vimeo.com,dailymotion.com
+# YTDLP_PATH=yt-dlp
